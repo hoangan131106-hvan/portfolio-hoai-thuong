@@ -1,161 +1,154 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="Minh họa chân dung biên tập tông hồng pastel dành cho Chu Thị Hoài Thương">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="Minh họa chân dung biên tập tông hồng pastel dịu nhẹ dành cho Chu Thị Hoài Thương">
   <defs>
     <linearGradient id="bgGrad" x1="0.1" y1="0" x2="0.9" y2="1">
-      <stop offset="0%" stop-color="#F2C6D2"/>
-      <stop offset="52%" stop-color="#F8DCE4"/>
-      <stop offset="100%" stop-color="#FCEEF2"/>
+      <stop offset="0%" stop-color="#FAD9E5"/>
+      <stop offset="52%" stop-color="#FDE7EF"/>
+      <stop offset="100%" stop-color="#FFF4F8"/>
     </linearGradient>
 
     <radialGradient id="sunGlow" cx="0.26" cy="0.22" r="0.68">
-      <stop offset="0%" stop-color="#FFFBFD" stop-opacity="0.88"/>
-      <stop offset="54%" stop-color="#F8DCE4" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#E8B4C0" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="56%" stop-color="#FDE7EF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FAD9E5" stop-opacity="0"/>
     </radialGradient>
 
     <radialGradient id="haloGrad" cx="0.5" cy="0.44" r="0.5">
-      <stop offset="0%" stop-color="#FFFBFD" stop-opacity="0.78"/>
-      <stop offset="100%" stop-color="#FFFBFD" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
 
     <linearGradient id="blouseGrad" x1="0.15" y1="0" x2="0.85" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="62%" stop-color="#FFF7F9"/>
-      <stop offset="100%" stop-color="#F4DCE3"/>
+      <stop offset="65%" stop-color="#FFF9FB"/>
+      <stop offset="100%" stop-color="#FCE8F0"/>
     </linearGradient>
 
     <linearGradient id="skinGrad" x1="0.2" y1="0.08" x2="0.85" y2="0.95">
-      <stop offset="0%" stop-color="#FDF4F1"/>
-      <stop offset="64%" stop-color="#F5DFDA"/>
-      <stop offset="100%" stop-color="#E8C6BE"/>
+      <stop offset="0%" stop-color="#FFF6F3"/>
+      <stop offset="65%" stop-color="#F9E5E0"/>
+      <stop offset="100%" stop-color="#EFD1CA"/>
     </linearGradient>
 
     <linearGradient id="hairGrad" x1="0.2" y1="0" x2="0.85" y2="1">
-      <stop offset="0%" stop-color="#593B47"/>
-      <stop offset="48%" stop-color="#412832"/>
-      <stop offset="100%" stop-color="#2E1B23"/>
+      <stop offset="0%" stop-color="#6B505D"/>
+      <stop offset="48%" stop-color="#523A46"/>
+      <stop offset="100%" stop-color="#3F2B35"/>
     </linearGradient>
 
-    <linearGradient id="roseLeaf" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F3C5D2"/>
-      <stop offset="100%" stop-color="#D4849B"/>
+    <linearGradient id="pastelLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBE0EA"/>
+      <stop offset="100%" stop-color="#F0B6CA"/>
     </linearGradient>
 
-    <linearGradient id="roseLeafDark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E5A9BA"/>
-      <stop offset="100%" stop-color="#BC6881"/>
+    <linearGradient id="pastelLeafAlt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7CEDD"/>
+      <stop offset="100%" stop-color="#E5A2BA"/>
     </linearGradient>
 
     <linearGradient id="petalGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFBFD"/>
-      <stop offset="100%" stop-color="#F2C6D2"/>
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAD4E2"/>
     </linearGradient>
 
     <filter id="softShadow" x="-12%" y="-12%" width="124%" height="124%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#96415B" flood-opacity="0.12"/>
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#D892AA" flood-opacity="0.14"/>
     </filter>
     <filter id="cheekBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5"/>
+      <feGaussianBlur stdDeviation="5.5"/>
     </filter>
   </defs>
 
-  <!-- Pastel Rose Arch Backdrop -->
+  <!-- Airy Pastel Sakura Arch Backdrop -->
   <rect width="480" height="600" fill="url(#bgGrad)"/>
   <rect width="480" height="600" fill="url(#sunGlow)"/>
   <circle cx="246" cy="236" r="158" fill="url(#haloGrad)"/>
 
-  <!-- Double Arch Hairlines -->
-  <path d="M 30 600 L 30 238 A 210 210 0 0 1 450 238 L 450 600" fill="none" stroke="#FFFBFD" stroke-width="1.4" opacity="0.8"/>
-  <path d="M 42 600 L 42 242 A 198 198 0 0 1 438 242 L 438 600" fill="none" stroke="#D8849B" stroke-width="0.9" opacity="0.45"/>
+  <!-- Soft Pearl Arch Hairlines -->
+  <path d="M 30 600 L 30 238 A 210 210 0 0 1 450 238 L 450 600" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.88"/>
+  <path d="M 42 600 L 42 242 A 198 198 0 0 1 438 242 L 438 600" fill="none" stroke="#F0B6CA" stroke-width="1" opacity="0.5"/>
 
-  <!-- Delicate Natural Science Orbital Lines -->
-  <g opacity="0.45" fill="none" stroke="#C46882" stroke-width="0.95">
+  <!-- Subtle Natural Science Orbital Rings -->
+  <g opacity="0.52" fill="none" stroke="#E5A2BA" stroke-width="1">
     <ellipse cx="244" cy="242" rx="166" ry="58" transform="rotate(-22 244 242)" stroke-dasharray="3 5"/>
-    <ellipse cx="244" cy="242" rx="168" ry="54" transform="rotate(24 244 242)" stroke="#FFFBFD" stroke-width="1.2"/>
-    <circle cx="96" cy="182" r="3.8" fill="#D8849B" stroke="none"/>
-    <circle cx="386" cy="168" r="3.4" fill="#FFFBFD" stroke="none"/>
-    <path d="M 374 114 L 376.4 122.4 L 384.8 124.8 L 376.4 127.2 L 374 135.6 L 371.6 127.2 L 363.2 124.8 L 371.6 122.4 Z" fill="#FFFBFD" stroke="none" opacity="0.95"/>
-    <path d="M 96 134 L 97.5 139.2 L 102.8 140.8 L 97.5 142.3 L 96 147.6 L 94.5 142.3 L 89.2 140.8 L 94.5 139.2 Z" fill="#C46882" stroke="none" opacity="0.72"/>
+    <ellipse cx="244" cy="242" rx="168" ry="54" transform="rotate(24 244 242)" stroke="#FFFFFF" stroke-width="1.3"/>
+    <circle cx="96" cy="182" r="3.8" fill="#F0B6CA" stroke="none"/>
+    <circle cx="386" cy="168" r="3.4" fill="#FFFFFF" stroke="none"/>
+    <path d="M 374 114 L 376.4 122.4 L 384.8 124.8 L 376.4 127.2 L 374 135.6 L 371.6 127.2 L 363.2 124.8 L 371.6 122.4 Z" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+    <path d="M 96 134 L 97.5 139.2 L 102.8 140.8 L 97.5 142.3 L 96 147.6 L 94.5 142.3 L 89.2 140.8 L 94.5 139.2 Z" fill="#E5A2BA" stroke="none" opacity="0.82"/>
   </g>
 
-  <!-- Rose Botanical Wreath -->
-  <g opacity="0.88">
-    <path d="M 64 574 C 54 468 64 348 112 232 C 132 184 158 150 184 126" fill="none" stroke="#C46882" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
-    <path d="M 118 220 C 88 214 68 198 60 174 C 86 176 108 192 118 220 Z" fill="url(#roseLeaf)"/>
-    <path d="M 102 266 C 70 270 48 258 36 236 C 64 232 88 242 102 266 Z" fill="url(#roseLeafDark)"/>
-    <path d="M 88 320 C 56 326 36 316 24 296 C 52 290 76 298 88 320 Z" fill="url(#roseLeaf)"/>
-    <path d="M 78 378 C 46 384 28 376 18 358 C 44 350 66 358 78 378 Z" fill="url(#roseLeafDark)" opacity="0.82"/>
+  <!-- Pastel Botanical Wreath -->
+  <g opacity="0.9">
+    <path d="M 64 574 C 54 468 64 348 112 232 C 132 184 158 150 184 126" fill="none" stroke="#E5A2BA" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
+    <path d="M 118 220 C 88 214 68 198 60 174 C 86 176 108 192 118 220 Z" fill="url(#pastelLeaf)"/>
+    <path d="M 102 266 C 70 270 48 258 36 236 C 64 232 88 242 102 266 Z" fill="url(#pastelLeafAlt)"/>
+    <path d="M 88 320 C 56 326 36 316 24 296 C 52 290 76 298 88 320 Z" fill="url(#pastelLeaf)"/>
+    <path d="M 78 378 C 46 384 28 376 18 358 C 44 350 66 358 78 378 Z" fill="url(#pastelLeafAlt)" opacity="0.82"/>
     <path d="M 134 186 C 122 160 122 136 134 114 C 148 136 148 162 134 186 Z" fill="url(#petalGrad)"/>
 
-    <path d="M 418 552 C 430 446 418 328 368 224 C 350 186 332 160 314 142" fill="none" stroke="#C46882" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
-    <path d="M 374 236 C 402 222 422 202 428 176 C 402 182 382 204 374 236 Z" fill="url(#roseLeaf)"/>
-    <path d="M 392 290 C 422 282 442 266 450 242 C 424 244 402 262 392 290 Z" fill="url(#roseLeafDark)"/>
-    <path d="M 404 352 C 434 348 452 336 462 314 C 436 314 414 328 404 352 Z" fill="url(#roseLeaf)"/>
-    <path d="M 358 204 C 366 176 364 152 352 130 C 340 154 342 182 358 204 Z" fill="url(#petalGrad)" opacity="0.86"/>
+    <path d="M 418 552 C 430 446 418 328 368 224 C 350 186 332 160 314 142" fill="none" stroke="#E5A2BA" stroke-width="1.3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M 374 236 C 402 222 422 202 428 176 C 402 182 382 204 374 236 Z" fill="url(#pastelLeaf)"/>
+    <path d="M 392 290 C 422 282 442 266 450 242 C 424 244 402 262 392 290 Z" fill="url(#pastelLeafAlt)"/>
+    <path d="M 404 352 C 434 348 452 336 462 314 C 436 314 414 328 404 352 Z" fill="url(#pastelLeaf)"/>
+    <path d="M 358 204 C 366 176 364 152 352 130 C 340 154 342 182 358 204 Z" fill="url(#petalGrad)" opacity="0.88"/>
   </g>
 
-  <!-- Editorial Fine-Art Portrait Figure -->
+  <!-- Soft Editorial Portrait Figure -->
   <g filter="url(#softShadow)">
     <path d="M 278 152 C 326 160 350 202 348 256 C 346 292 368 322 374 370 C 380 418 352 468 364 516 C 370 540 352 564 330 574 C 304 544 296 490 302 430 C 306 380 292 328 278 290 Z" fill="url(#hairGrad)"/>
-    <path d="M 318 242 C 334 282 342 324 336 374 C 332 414 346 458 342 504" fill="none" stroke="#855C6C" stroke-width="1.3" opacity="0.4" stroke-linecap="round"/>
+    <path d="M 318 242 C 334 282 342 324 336 374 C 332 414 346 458 342 504" fill="none" stroke="#9B7586" stroke-width="1.3" opacity="0.4" stroke-linecap="round"/>
 
-    <!-- Blush Silk Hair Ribbon -->
-    <path d="M 326 286 C 346 278 362 288 356 300 C 346 306 332 300 326 286 Z" fill="#FCEEF2" stroke="#D8849B" stroke-width="1"/>
-    <path d="M 334 298 C 346 322 356 344 364 364" fill="none" stroke="#FFFBFD" stroke-width="3" stroke-linecap="round" opacity="0.92"/>
-    <path d="M 330 300 C 336 326 338 352 336 376" fill="none" stroke="#F2C6D2" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+    <!-- Pastel Silk Hair Ribbon -->
+    <path d="M 326 286 C 346 278 362 288 356 300 C 346 306 332 300 326 286 Z" fill="#FFF4F8" stroke="#F0B6CA" stroke-width="1"/>
+    <path d="M 334 298 C 346 322 356 344 364 364" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.94"/>
+    <path d="M 330 300 C 336 326 338 352 336 376" fill="none" stroke="#FAD9E5" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
 
-    <!-- Neck -->
     <path d="M 222 284 C 226 318 220 344 208 366 L 288 376 C 282 344 276 312 280 284 Z" fill="url(#skinGrad)"/>
-    <path d="M 224 294 C 240 310 262 314 276 306 C 272 322 250 328 222 316 Z" fill="#DDAFB3" opacity="0.38"/>
+    <path d="M 224 294 C 240 310 262 314 276 306 C 272 322 250 328 222 316 Z" fill="#E8C2C7" opacity="0.38"/>
 
-    <!-- Soft Pearl-Blush Ruffled Blouse -->
-    <path d="M 114 600 C 122 504 146 422 196 380 C 216 364 242 356 266 360 C 296 364 328 386 348 430 C 370 478 380 538 384 600 Z" fill="url(#blouseGrad)" stroke="#EBC9D3" stroke-width="1"/>
-    <path d="M 206 366 C 216 352 230 356 240 364 C 250 356 264 354 276 362 C 286 356 296 362 300 374 C 282 384 252 388 222 384 C 210 382 204 374 206 366 Z" fill="#FFFFFF" stroke="#E5B6C4" stroke-width="1.1"/>
-    <path d="M 196 394 C 182 448 172 518 166 600" fill="none" stroke="#EBC9D3" stroke-width="1.2" opacity="0.7"/>
-    <path d="M 244 398 C 238 462 238 526 244 600" fill="none" stroke="#F2C6D2" stroke-width="1.2" opacity="0.65"/>
-    <path d="M 294 404 C 308 466 318 528 322 600" fill="none" stroke="#EBC9D3" stroke-width="1.2" opacity="0.7"/>
+    <path d="M 114 600 C 122 504 146 422 196 380 C 216 364 242 356 266 360 C 296 364 328 386 348 430 C 370 478 380 538 384 600 Z" fill="url(#blouseGrad)" stroke="#F5D3E0" stroke-width="1"/>
+    <path d="M 206 366 C 216 352 230 356 240 364 C 250 356 264 354 276 362 C 286 356 296 362 300 374 C 282 384 252 388 222 384 C 210 382 204 374 206 366 Z" fill="#FFFFFF" stroke="#F2C6D6" stroke-width="1.1"/>
+    <path d="M 196 394 C 182 448 172 518 166 600" fill="none" stroke="#F5D3E0" stroke-width="1.2" opacity="0.72"/>
+    <path d="M 244 398 C 238 462 238 526 244 600" fill="none" stroke="#FAD9E5" stroke-width="1.2" opacity="0.68"/>
+    <path d="M 294 404 C 308 466 318 528 322 600" fill="none" stroke="#F5D3E0" stroke-width="1.2" opacity="0.72"/>
 
-    <!-- Face -->
     <path d="M 190 218 C 186 164 218 130 260 132 C 302 134 324 170 318 224 C 314 260 288 298 254 306 C 220 312 194 274 190 218 Z" fill="url(#skinGrad)"/>
-    <path d="M 296 226 C 308 222 314 234 310 248 C 306 258 296 260 290 254" fill="url(#skinGrad)" stroke="#DDB5B3" stroke-width="1"/>
-    <circle cx="298" cy="264" r="4.2" fill="#FFFBFD" stroke="#D8849B" stroke-width="1.2"/>
+    <path d="M 296 226 C 308 222 314 234 310 248 C 306 258 296 260 290 254" fill="url(#skinGrad)" stroke="#E5C4C4" stroke-width="1"/>
+    <circle cx="298" cy="264" r="4.2" fill="#FFFFFF" stroke="#F0B6CA" stroke-width="1.2"/>
 
-    <!-- Soft Rose Cheek Glow -->
-    <ellipse cx="208" cy="242" rx="16" ry="9" fill="#E8A2B5" opacity="0.58" filter="url(#cheekBlur)"/>
-    <ellipse cx="272" cy="244" rx="18" ry="10" fill="#E8A2B5" opacity="0.54" filter="url(#cheekBlur)"/>
+    <ellipse cx="208" cy="242" rx="16" ry="9" fill="#F4B7CB" opacity="0.6" filter="url(#cheekBlur)"/>
+    <ellipse cx="272" cy="244" rx="18" ry="10" fill="#F4B7CB" opacity="0.56" filter="url(#cheekBlur)"/>
 
-    <!-- Editorial Features -->
-    <path d="M 205 207 C 214 202 224 202 232 205" fill="none" stroke="#4D2F3B" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
-    <path d="M 251 206 C 263 201 275 202 285 208" fill="none" stroke="#4D2F3B" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
-    <path d="M 206 218 C 214 214 224 214 231 218" fill="none" stroke="#D49AA8" stroke-width="2.4" stroke-linecap="round" opacity="0.42"/>
-    <path d="M 252 219 C 261 214 273 215 282 220" fill="none" stroke="#D49AA8" stroke-width="2.4" stroke-linecap="round" opacity="0.42"/>
+    <path d="M 205 207 C 214 202 224 202 232 205" fill="none" stroke="#5A404D" stroke-width="1.5" stroke-linecap="round" opacity="0.86"/>
+    <path d="M 251 206 C 263 201 275 202 285 208" fill="none" stroke="#5A404D" stroke-width="1.5" stroke-linecap="round" opacity="0.86"/>
+    <path d="M 206 218 C 214 214 224 214 231 218" fill="none" stroke="#E4B1C1" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 252 219 C 261 214 273 215 282 220" fill="none" stroke="#E4B1C1" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
 
-    <path d="M 206 221 C 213 216 224 217 231 221" fill="none" stroke="#3A222B" stroke-width="1.65" stroke-linecap="round"/>
-    <ellipse cx="218.5" cy="221.5" rx="3.1" ry="2.7" fill="#3A222B"/>
-    <circle cx="217.5" cy="220.4" r="0.85" fill="#FFFBFD"/>
+    <path d="M 206 221 C 213 216 224 217 231 221" fill="none" stroke="#4A323E" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="218.5" cy="221.5" rx="3.1" ry="2.7" fill="#4A323E"/>
+    <circle cx="217.5" cy="220.4" r="0.85" fill="#FFFFFF"/>
 
-    <path d="M 253 222 C 262 216 274 217 281 222" fill="none" stroke="#3A222B" stroke-width="1.65" stroke-linecap="round"/>
-    <ellipse cx="266.5" cy="222.5" rx="3.2" ry="2.8" fill="#3A222B"/>
-    <circle cx="265.4" cy="221.4" r="0.85" fill="#FFFBFD"/>
+    <path d="M 253 222 C 262 216 274 217 281 222" fill="none" stroke="#4A323E" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="266.5" cy="222.5" rx="3.2" ry="2.8" fill="#4A323E"/>
+    <circle cx="265.4" cy="221.4" r="0.85" fill="#FFFFFF"/>
 
-    <path d="M 239 216 C 237 231 233 241 236 246 C 239 249 245 248 248 246" fill="none" stroke="#C49398" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M 239 216 C 237 231 233 241 236 246 C 239 249 245 248 248 246" fill="none" stroke="#D1A6AD" stroke-width="1.25" stroke-linecap="round"/>
 
-    <path d="M 227 266 C 235 262 241 264.5 245 264.5 C 249 264.5 255 262 263 266 C 255 273.5 236 273.5 227 266 Z" fill="#D8849B" opacity="0.88"/>
-    <path d="M 228 266.2 C 239 268.8 251 268.8 262 266.2" fill="none" stroke="#96415B" stroke-width="1" stroke-linecap="round" opacity="0.72"/>
+    <path d="M 227 266 C 235 262 241 264.5 245 264.5 C 249 264.5 255 262 263 266 C 255 273.5 236 273.5 227 266 Z" fill="#EB9FB7" opacity="0.88"/>
+    <path d="M 228 266.2 C 239 268.8 251 268.8 262 266.2" fill="none" stroke="#B86B86" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
 
-    <!-- Crown Hair -->
     <path d="M 186 218 C 176 174 196 122 246 116 C 296 110 338 144 342 198 C 344 224 334 252 318 272 C 314 242 314 214 300 186 C 282 152 240 144 210 166 C 194 178 190 198 186 218 Z" fill="url(#hairGrad)"/>
-    <path d="M 192 186 C 178 214 176 248 186 280" fill="none" stroke="#412832" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M 198 176 C 188 202 186 226 192 252" fill="none" stroke="#593B47" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
-    <path d="M 308 194 C 314 222 308 254 294 282" fill="none" stroke="#412832" stroke-width="1.9" stroke-linecap="round" opacity="0.85"/>
-    <path d="M 220 132 C 248 122 282 126 306 144" fill="none" stroke="#F2C6D2" stroke-width="1.3" opacity="0.38" stroke-linecap="round"/>
+    <path d="M 192 186 C 178 214 176 248 186 280" fill="none" stroke="#523A46" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 198 176 C 188 202 186 226 192 252" fill="none" stroke="#6B505D" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M 308 194 C 314 222 308 254 294 282" fill="none" stroke="#523A46" stroke-width="1.9" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 220 132 C 248 122 282 126 306 144" fill="none" stroke="#FAD9E5" stroke-width="1.3" opacity="0.4" stroke-linecap="round"/>
   </g>
 
-  <!-- Foreground Blush Rose Sprig -->
   <g>
-    <path d="M 24 584 C 66 544 106 508 156 476" fill="none" stroke="#B65B76" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M 78 534 C 66 506 70 482 86 462 C 100 484 96 512 78 534 Z" fill="url(#roseLeaf)"/>
-    <path d="M 106 510 C 128 518 152 514 174 502 C 154 486 126 488 106 510 Z" fill="url(#roseLeafDark)"/>
-    <path d="M 134 490 C 128 464 136 442 154 426 C 164 450 156 474 134 490 Z" fill="url(#petalGrad)" stroke="#D8849B" stroke-width="0.8"/>
-    <circle cx="158" cy="474" r="5" fill="#FFFBFD" stroke="#D8849B" stroke-width="1.2"/>
+    <path d="M 24 584 C 66 544 106 508 156 476" fill="none" stroke="#DF9BB3" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 78 534 C 66 506 70 482 86 462 C 100 484 96 512 78 534 Z" fill="url(#pastelLeaf)"/>
+    <path d="M 106 510 C 128 518 152 514 174 502 C 154 486 126 488 106 510 Z" fill="url(#pastelLeafAlt)"/>
+    <path d="M 134 490 C 128 464 136 442 154 426 C 164 450 156 474 134 490 Z" fill="url(#petalGrad)" stroke="#F0B6CA" stroke-width="0.8"/>
+    <circle cx="158" cy="474" r="5" fill="#FFFFFF" stroke="#F0B6CA" stroke-width="1.2"/>
   </g>
 </svg>

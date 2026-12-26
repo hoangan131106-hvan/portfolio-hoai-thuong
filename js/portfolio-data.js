@@ -2,12 +2,6 @@
 // Includes original .docx file links and all 26 verified academic references
 window.PORTFOLIO_DATA = {
   liveBaseUrl: "https://hoangan131106-hvan.github.io/portfolio-hoai-thuong/",
-  masterDoc: {
-    fileName: "Portfolio_Cong_nghe_so_AI_Hoai_Thuong.docx",
-    path: "assets/docs/Portfolio_Cong_nghe_so_AI_Hoai_Thuong.docx",
-    sizeLabel: "35 KB",
-    label: "Tải bản Word tổng hợp Portfolio (.docx)"
-  },
   student: {
     fullName: "Chu Thị Hoài Thương",
     shortName: "Hoài Thương",

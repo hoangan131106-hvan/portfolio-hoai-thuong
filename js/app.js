@@ -1,5 +1,5 @@
 // Interactive Portfolio Controller — Chu Thị Hoài Thương
-// Floating Pastel Pink Card Layout + Reference Academic Presentation + .docx Word Attachments & 26 References
+// Airy Pastel Pink Theme + 1/6 Sticky Animated Left Navigation Rail + Clean Word Attachments
 (function () {
   "use strict";
 
@@ -46,8 +46,7 @@
   }
 
   function buildOfficeViewerUrl(relPath) {
-    const publicUrl = `${data.liveBaseUrl}${relPath}`;
-    return `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(publicUrl)}`;
+    return `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(data.liveBaseUrl + relPath)}`;
   }
 
   function copyTextToClipboard(text) {
@@ -179,7 +178,7 @@
     `;
   }
 
-  // Render 6 Exercise Cards with direct original Word (.docx) attachment link
+  // Render 6 Exercise Cards with clean "Word" download pill
   const projectsGrid = document.getElementById("projects-grid");
 
   function renderProjects(filter) {
@@ -196,9 +195,9 @@
             <h3 class="project-meta-title">${escapeHtml(project.shortTitle)}</h3>
             <p class="project-meta-impact">${escapeHtml(project.impactStat || "")}</p>
             <div class="project-card-foot">
-              <a class="doc-quick-link" href="${escapeHtml(project.docFile.path)}" download="${escapeHtml(project.docFile.name)}" data-stop-card="true" title="Tải tệp Word bản gốc (${escapeHtml(project.docFile.size)})">
+              <a class="doc-quick-link" href="${escapeHtml(project.docFile.path)}" download="${escapeHtml(project.docFile.name)}" data-stop-card="true" title="Tải file Word (${escapeHtml(project.docFile.size)})">
                 ${ICONS.docTiny}
-                <span>Word gốc (${escapeHtml(project.docFile.size)})</span>
+                <span>Word</span>
               </a>
               <span class="round-arrow-badge" aria-hidden="true">→</span>
             </div>
@@ -282,24 +281,6 @@
       .join("");
   }
 
-  // Render Global References List (Reference Site Academic Format)
-  function renderReferencesList(filterKey) {
-    const listEl = document.getElementById("global-refs-list");
-    if (!listEl) return;
-    const refs = filterKey === "all"
-      ? data.references
-      : data.references.filter((r) => r.exercise === filterKey);
-
-    listEl.innerHTML = refs
-      .map((ref) => {
-        const linkPart = ref.url
-          ? ` <a class="ref-url-link" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.url)}</a>`
-          : "";
-        return `<li><span class="ref-ex-tag">${escapeHtml(ref.exerciseLabel)}</span>${ref.citationHtml}${linkPart}</li>`;
-      })
-      .join("");
-  }
-
   // Modal Management
   let activeModal = null;
   let lastTriggerEl = null;
@@ -328,36 +309,33 @@
     }
   }
 
-  // Build Reference-Style Academic Case Study Modal (Roman Subheadings, Word .docx Card, Collapsible Refs)
+  // Build Case Study Modal (Clean "Word" attachment + Zero References section)
   function buildProjectDetailBody(project) {
     const overviewParts = [];
     const dataParts = [];
     const evidenceParts = [];
-    const projectRefs = data.references.filter((r) => r.exercise === project.id);
 
-    // Prominent Original Word Document (.docx) Attachment Banner (Always visible at top of Case Study)
     const viewerUrl = buildOfficeViewerUrl(project.docFile.path);
     const wordBannerHtml = `
       <div class="word-attach-box">
         <div class="word-attach-info">
-          <span class="word-icon-badge" aria-hidden="true">DOCX</span>
+          <span class="word-icon-badge" aria-hidden="true">WORD</span>
           <div>
-            <h4>Tệp Word bản gốc: ${escapeHtml(project.docFile.title)}</h4>
-            <p>${escapeHtml(project.docFile.name)} · Dung lượng ${escapeHtml(project.docFile.size)}</p>
+            <h4>Word: ${escapeHtml(project.docFile.title)}</h4>
+            <p>${escapeHtml(project.docFile.name)} · ${escapeHtml(project.docFile.size)}</p>
           </div>
         </div>
         <div class="word-attach-actions">
-          <a class="pill-btn pill-btn--pink pill-btn--sm" href="${escapeHtml(project.docFile.path)}" download="${escapeHtml(project.docFile.name)}">
-            <span>Tải Word gốc (.docx)</span>
+          <a class="pill-btn pill-btn--pastel pill-btn--sm" href="${escapeHtml(project.docFile.path)}" download="${escapeHtml(project.docFile.name)}">
+            <span>Tải Word</span>
           </a>
           <a class="pill-btn pill-btn--outline pill-btn--sm" href="${escapeHtml(viewerUrl)}" target="_blank" rel="noopener noreferrer">
-            <span>Xem trực tuyến ↗</span>
+            <span>Xem Word trực tuyến ↗</span>
           </a>
         </div>
       </div>
     `;
 
-    // TAB 1: OVERVIEW & ACADEMIC PROCESS (Roman Numeral Subheadings like Reference Site)
     if (project.toolsUsed && project.toolsUsed.length) {
       overviewParts.push(`
         <div class="case-tool-strip" aria-label="Công cụ và kỹ thuật áp dụng">
@@ -415,30 +393,6 @@
         <p><i>${escapeHtml(project.outcome)}</i></p>
       </div>
     `);
-
-    // Collapsible Exercise-Specific Academic References Accordion (Reference Site Pattern)
-    if (projectRefs.length > 0) {
-      overviewParts.push(`
-        <div class="acad-acc" data-inline-acc>
-          <button type="button" class="acad-acc-head" aria-expanded="false">
-            <span class="acad-acc-title">IV. Tài liệu tham khảo của bài tập (${projectRefs.length} nguồn)</span>
-            <span class="acad-acc-state">Mở rộng ▸</span>
-          </button>
-          <div class="acad-acc-body" hidden>
-            <ol class="refs-list">
-              ${projectRefs
-                .map((r) => {
-                  const link = r.url
-                    ? ` <a class="ref-url-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.url)}</a>`
-                    : "";
-                  return `<li>${r.citationHtml}${link}</li>`;
-                })
-                .join("")}
-            </ol>
-          </div>
-        </div>
-      `);
-    }
 
     // TAB 2: DATA & INTERACTIVE MODULES
     if (project.folderTree) {
@@ -691,7 +645,6 @@
       `);
     }
 
-    // TAB 3: EVIDENCE IMAGES
     const hasEvidence = project.evidenceImages && project.evidenceImages.length > 0;
     if (hasEvidence) {
       evidenceParts.push(`
@@ -716,7 +669,7 @@
       evidenceParts.push(`
         <div class="case-info-box">
           <p class="case-box-label">Minh chứng dưới dạng báo cáo văn bản &amp; bảng số liệu</p>
-          <p>Toàn bộ minh chứng của bài tập này là báo cáo văn bản học thuật kèm 3 bảng tổng hợp đánh giá 16 nguồn tài liệu (bạn có thể xem tại thẻ <b>Dữ liệu &amp; Tương tác</b> hoặc tải trực tiếp <b>file Word bản gốc</b> ngay phía trên).</p>
+          <p>Toàn bộ minh chứng của bài tập này là báo cáo văn bản học thuật kèm 3 bảng tổng hợp đánh giá 16 nguồn (xem tại thẻ <b>Dữ liệu &amp; Tương tác</b> hoặc tải trực tiếp <b>Word</b> ở trên).</p>
         </div>
       `);
     }
@@ -726,7 +679,7 @@
     return `
       ${wordBannerHtml}
       <div class="case-tabs" role="tablist" aria-label="Chuyển mục trong báo cáo chi tiết">
-        <button type="button" class="case-tab-btn is-active" role="tab" aria-selected="true" data-case-tab="overview">Nội dung &amp; Tài liệu tham khảo</button>
+        <button type="button" class="case-tab-btn is-active" role="tab" aria-selected="true" data-case-tab="overview">Nội dung &amp; Quy trình</button>
         <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-case-tab="data">Dữ liệu &amp; Tương tác</button>
         <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-case-tab="evidence">${escapeHtml(evidenceCountLabel)}</button>
       </div>
@@ -739,7 +692,6 @@
   function hydrateProjectModal(project) {
     const body = document.getElementById("modal-project-body");
 
-    // Case tabs
     const tabBtns = body.querySelectorAll("[data-case-tab]");
     const tabPanels = body.querySelectorAll("[data-case-panel]");
     tabBtns.forEach((btn) => {
@@ -756,21 +708,6 @@
       });
     });
 
-    // Inline collapsible reference accordions inside modal
-    body.querySelectorAll("[data-inline-acc]").forEach((acc) => {
-      const head = acc.querySelector(".acad-acc-head");
-      const content = acc.querySelector(".acad-acc-body");
-      const state = acc.querySelector(".acad-acc-state");
-      if (!head || !content) return;
-      head.addEventListener("click", () => {
-        const willOpen = content.hidden;
-        content.hidden = !willOpen;
-        head.setAttribute("aria-expanded", String(willOpen));
-        if (state) state.textContent = willOpen ? "Đang mở ▾" : "Mở rộng ▸";
-      });
-    });
-
-    // BT2 rank filter
     const rankBtns = body.querySelectorAll("[data-rank-filter]");
     const sourceRows = body.querySelectorAll("#bt2-sources-table tbody tr");
     rankBtns.forEach((btn) => {
@@ -783,7 +720,6 @@
       });
     });
 
-    // BT4 Prompt Lab
     if (project.promptExperiments) {
       let selectedTask = 0;
       let selectedVer = "advanced";
@@ -836,7 +772,6 @@
       renderPromptLab();
     }
 
-    // BT5 Before/After Slider
     const baSlider = body.querySelector("#ba-slider");
     const baStage = body.querySelector("#ba-stage");
     if (baSlider && baStage) {
@@ -856,7 +791,7 @@
     const waxSpan = document.querySelector("#modal-wax-seal span");
     if (waxSpan) waxSpan.textContent = project.waxSeal || project.shortNum;
     document.getElementById("modal-project-body").innerHTML = buildProjectDetailBody(project);
-    document.getElementById("modal-source-file").textContent = `Bản Word gốc: ${project.docFile.name}`;
+    document.getElementById("modal-source-file").textContent = `Word: ${project.docFile.name}`;
 
     hydrateProjectModal(project);
     document.getElementById("modal-project-body").scrollTop = 0;
@@ -866,39 +801,23 @@
     }
   }
 
+  // Overview Modal (without master Word button; clean "Word" links per exercise)
   function openOverviewModal(triggerEl) {
     const body = document.getElementById("overview-modal-body");
     body.innerHTML = `
-      <div class="word-attach-box">
-        <div class="word-attach-info">
-          <span class="word-icon-badge" aria-hidden="true">DOCX</span>
-          <div>
-            <h4>Hồ sơ tổng hợp toàn học phần (Bản Word gốc)</h4>
-            <p>${escapeHtml(data.masterDoc.fileName)} · ${escapeHtml(data.masterDoc.sizeLabel)}</p>
-          </div>
-        </div>
-        <div class="word-attach-actions">
-          <a class="pill-btn pill-btn--pink pill-btn--sm" href="${escapeHtml(data.masterDoc.path)}" download="${escapeHtml(data.masterDoc.fileName)}">
-            <span>Tải file Word (.docx)</span>
-          </a>
-          <a class="pill-btn pill-btn--outline pill-btn--sm" href="${escapeHtml(buildOfficeViewerUrl(data.masterDoc.path))}" target="_blank" rel="noopener noreferrer">
-            <span>Xem trực tuyến ↗</span>
-          </a>
-        </div>
-      </div>
       <div class="case-info-box case-info-box--pink">
         <p class="case-box-label">Mục đích xây dựng Portfolio</p>
         <p>${escapeHtml(data.student.purpose)}</p>
       </div>
       <div class="acad-card">
-        <h3 class="acad-sub-h">Tổng quan 6 bài tập thực hành &amp; tệp Word đính kèm</h3>
+        <h3 class="acad-sub-h">Tổng quan 6 bài tập thực hành</h3>
         <div class="data-table-wrap">
           <table class="editorial-table">
             <thead>
               <tr>
                 <th>Bài tập</th>
                 <th>Nội dung trọng tâm &amp; Sản phẩm chính</th>
-                <th>Tệp Word</th>
+                <th>Word</th>
                 <th></th>
               </tr>
             </thead>
@@ -909,7 +828,7 @@
                 <tr>
                   <td><b>${escapeHtml(p.shortNum)}</b><br><small>${escapeHtml(p.categoryLabel)}</small></td>
                   <td><b>${escapeHtml(p.title)}</b><br>${escapeHtml(p.summary)}</td>
-                  <td><a class="doc-quick-link" href="${escapeHtml(p.docFile.path)}" download="${escapeHtml(p.docFile.name)}">${ICONS.docTiny}<span>.docx</span></a></td>
+                  <td><a class="doc-quick-link" href="${escapeHtml(p.docFile.path)}" download="${escapeHtml(p.docFile.name)}">${ICONS.docTiny}<span>Word</span></a></td>
                   <td><button type="button" class="filter-pill table-action-btn" data-jump-project="${i}">Mở báo cáo</button></td>
                 </tr>
               `
@@ -941,107 +860,155 @@
     lightboxImg.src = "";
   }
 
-  // Per-Section Hover Motion Engine (Spotlight, Hero Parallax, 3D Card Tilt, Magnetic Buttons)
+  // =========================================================================
+  // 1/6 LEFT STICKY SIDEBAR — SMOOTH SLIDING PILL & AUTO SCROLL TRACKER
+  // =========================================================================
+  const railLinks = Array.from(document.querySelectorAll(".rail-link"));
+  const railActivePill = document.getElementById("rail-active-pill");
+  const railStepBadge = document.getElementById("rail-step-badge");
+  const railProgressFill = document.getElementById("rail-progress-fill");
+  const railProgressPct = document.getElementById("rail-progress-pct");
+  const trackedSections = Array.from(document.querySelectorAll("main section[id]"));
+
+  function moveRailIndicator(linkEl) {
+    if (!linkEl || !railActivePill) return;
+    railLinks.forEach((l) => l.classList.toggle("is-active", l === linkEl));
+    railActivePill.style.transform = `translateY(${linkEl.offsetTop}px)`;
+    railActivePill.style.height = `${linkEl.offsetHeight}px`;
+    if (railStepBadge && linkEl.dataset.step) {
+      railStepBadge.textContent = `${linkEl.dataset.step} / ${railLinks.length}`;
+    }
+  }
+
+  function syncActiveSectionFromScroll() {
+    const scrollPos = window.scrollY;
+    const viewportMid = scrollPos + window.innerHeight * 0.34;
+    let activeSection = trackedSections[0];
+
+    for (const sec of trackedSections) {
+      if (sec.offsetTop <= viewportMid) {
+        activeSection = sec;
+      }
+    }
+
+    // If scrolled right to bottom, highlight last section
+    if (window.innerHeight + scrollPos >= document.documentElement.scrollHeight - 24) {
+      activeSection = trackedSections[trackedSections.length - 1];
+    }
+
+    if (activeSection) {
+      const targetLink = railLinks.find((l) => l.dataset.section === activeSection.id);
+      if (targetLink) moveRailIndicator(targetLink);
+    }
+
+    // Update both top hairline bar & sidebar progress readout
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollPos / scrollable)) : 0;
+    const topBar = document.getElementById("reading-progress");
+    if (topBar) topBar.style.transform = `scaleX(${ratio})`;
+    if (railProgressFill) railProgressFill.style.transform = `scaleX(${ratio})`;
+    if (railProgressPct) railProgressPct.textContent = `${Math.round(ratio * 100)}%`;
+  }
+
+  function initScrollTracking() {
+    let ticking = false;
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          syncActiveSectionFromScroll();
+          ticking = false;
+        });
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => {
+      const active = document.querySelector(".rail-link.is-active") || railLinks[0];
+      if (active) moveRailIndicator(active);
+    }, { passive: true });
+
+    // Smooth click navigation with visual focus highlight on target card
+    railLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetId = link.dataset.section;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        moveRailIndicator(link);
+        targetEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        targetEl.classList.add("is-pulse-focus");
+        window.setTimeout(() => targetEl.classList.remove("is-pulse-focus"), 900);
+      });
+    });
+
+    // Initial alignment
+    window.requestAnimationFrame(() => {
+      syncActiveSectionFromScroll();
+    });
+  }
+
+  // Per-Section Hover Motion Engine
   function initHoverMotionEngine() {
     if (!supportsHover || prefersReducedMotion) return;
 
     document.querySelectorAll(".stage-card").forEach((card) => {
-      card.addEventListener(
-        "pointermove",
-        (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--card-mx", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--card-my", `${e.clientY - rect.top}px`);
-        },
-        { passive: true }
-      );
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--card-mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--card-my", `${e.clientY - rect.top}px`);
+      }, { passive: true });
     });
 
     const heroCard = document.querySelector(".hero-card");
     const parallaxBack = document.querySelector(".js-parallax-back");
     const parallaxFront = document.querySelector(".js-parallax-front");
     if (heroCard && parallaxBack && parallaxFront) {
-      heroCard.addEventListener(
-        "pointermove",
-        (e) => {
-          const rect = heroCard.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / rect.width - 0.5;
-          const ny = (e.clientY - rect.top) / rect.height - 0.5;
-          parallaxBack.style.transform = `translate3d(${nx * -12}px, ${ny * -10}px, 0)`;
-          parallaxFront.style.transform = `translate3d(${nx * 18}px, ${ny * 14}px, 0)`;
-        },
-        { passive: true }
-      );
+      heroCard.addEventListener("pointermove", (e) => {
+        const rect = heroCard.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        parallaxBack.style.transform = `translate3d(${nx * -12}px, ${ny * -10}px, 0)`;
+        parallaxFront.style.transform = `translate3d(${nx * 16}px, ${ny * 12}px, 0)`;
+      }, { passive: true });
       heroCard.addEventListener("pointerleave", () => {
         parallaxBack.style.transform = "";
         parallaxFront.style.transform = "";
       });
     }
 
-    projectsGrid.addEventListener(
-      "pointermove",
-      (e) => {
-        const card = e.target.closest(".project-card");
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        card.style.setProperty("--rx", `${((0.5 - py) * 7.5).toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${((px - 0.5) * 7.5).toFixed(2)}deg`);
-        const thumb = card.querySelector(".project-thumb");
-        if (thumb) {
-          const tRect = thumb.getBoundingClientRect();
-          thumb.style.setProperty("--mx", `${e.clientX - tRect.left}px`);
-          thumb.style.setProperty("--my", `${e.clientY - tRect.top}px`);
-        }
-      },
-      { passive: true }
-    );
-
-    projectsGrid.addEventListener(
-      "pointerout",
-      (e) => {
-        const card = e.target.closest(".project-card");
-        if (!card || card.contains(e.relatedTarget)) return;
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-      },
-      { passive: true }
-    );
-
-    document.querySelectorAll(".js-magnetic").forEach((btn) => {
-      btn.addEventListener(
-        "pointermove",
-        (e) => {
-          const rect = btn.getBoundingClientRect();
-          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-        },
-        { passive: true }
-      );
-      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
-    });
-  }
-
-  // Reading Progress Bar
-  function initReadingProgress() {
-    const bar = document.getElementById("reading-progress");
-    if (!bar) return;
-    let ticking = false;
-    function updateBar() {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-      bar.style.transform = `scaleX(${ratio})`;
-      ticking = false;
-    }
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateBar);
+    projectsGrid.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".project-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      card.style.setProperty("--rx", `${((0.5 - py) * 7.5).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${((px - 0.5) * 7.5).toFixed(2)}deg`);
+      const thumb = card.querySelector(".project-thumb");
+      if (thumb) {
+        const tRect = thumb.getBoundingClientRect();
+        thumb.style.setProperty("--mx", `${e.clientX - tRect.left}px`);
+        thumb.style.setProperty("--my", `${e.clientY - tRect.top}px`);
       }
     }, { passive: true });
-    updateBar();
+
+    projectsGrid.addEventListener("pointerout", (e) => {
+      const card = e.target.closest(".project-card");
+      if (!card || card.contains(e.relatedTarget)) return;
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    }, { passive: true });
+
+    document.querySelectorAll(".js-magnetic").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      }, { passive: true });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
   }
 
   // Hero Counter Count-Up
@@ -1100,6 +1067,7 @@
       window.requestAnimationFrame(() => {
         document.documentElement.classList.remove("is-entering");
         animateHeroCounters();
+        syncActiveSectionFromScroll();
       });
       introCleanupTimer = window.setTimeout(() => {
         curtain.classList.add("is-gone");
@@ -1161,7 +1129,6 @@
   }
 
   function bindEvents() {
-    // Project category filter
     document.querySelectorAll(".filter-pill[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-pill[data-filter]").forEach((b) => {
@@ -1174,40 +1141,13 @@
       });
     });
 
-    // Global references filter & accordion toggle
-    document.querySelectorAll(".filter-pill[data-ref-filter]").forEach((btn) => {
+    // Sidebar quick-open BT01-06 chips
+    document.querySelectorAll("[data-rail-project]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-pill[data-ref-filter]").forEach((b) => {
-          b.classList.remove("is-active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-selected", "true");
-        renderReferencesList(btn.dataset.refFilter);
-        const body = document.getElementById("global-refs-body");
-        const state = document.getElementById("global-refs-state");
-        const toggle = document.getElementById("toggle-global-refs");
-        if (body && body.hidden) {
-          body.hidden = false;
-          if (state) state.textContent = "Đang mở ▾";
-          if (toggle) toggle.setAttribute("aria-expanded", "true");
-        }
+        openProjectByIndex(Number(btn.dataset.railProject), btn);
       });
     });
 
-    const toggleGlobalRefs = document.getElementById("toggle-global-refs");
-    if (toggleGlobalRefs) {
-      toggleGlobalRefs.addEventListener("click", () => {
-        const body = document.getElementById("global-refs-body");
-        const state = document.getElementById("global-refs-state");
-        const willOpen = body.hidden;
-        body.hidden = !willOpen;
-        toggleGlobalRefs.setAttribute("aria-expanded", String(willOpen));
-        if (state) state.textContent = willOpen ? "Đang mở ▾" : "Mở rộng ▸";
-      });
-    }
-
-    // Open project modal on card click or Enter/Space (ignore clicks on direct .docx download link)
     projectsGrid.addEventListener("click", (e) => {
       if (e.target.closest("[data-stop-card]")) return;
       const card = e.target.closest(".project-card");
@@ -1230,10 +1170,15 @@
     document.getElementById("modal-next-btn").addEventListener("click", () => openProjectByIndex(currentProjectIndex + 1));
 
     document.getElementById("open-overview-btn").addEventListener("click", (e) => openOverviewModal(e.currentTarget));
-    document.getElementById("open-overview-nav").addEventListener("click", (e) => {
-      closeMobileNav();
-      openOverviewModal(e.currentTarget);
-    });
+    document.getElementById("open-overview-nav").addEventListener("click", (e) => openOverviewModal(e.currentTarget));
+
+    const openOverviewMobile = document.getElementById("open-overview-mobile");
+    if (openOverviewMobile) {
+      openOverviewMobile.addEventListener("click", (e) => {
+        closeMobileNav();
+        openOverviewModal(e.currentTarget);
+      });
+    }
 
     document.getElementById("overview-modal-body").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-jump-project]");
@@ -1244,6 +1189,13 @@
       openProjectByIndex(idx, btn);
     });
 
+    const heroPrinciplesBtn = document.getElementById("open-principles-hero");
+    if (heroPrinciplesBtn) {
+      heroPrinciplesBtn.addEventListener("click", () => {
+        document.getElementById("nguyen-tac-ai").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
     document.getElementById("view-ethics-infographic").addEventListener("click", () => {
       openLightbox(
         "assets/evidence/bt6_ai_ethics_infographic.png",
@@ -1252,6 +1204,8 @@
     });
 
     document.getElementById("print-portfolio-btn").addEventListener("click", () => window.print());
+    const railPrintBtn = document.getElementById("rail-print-btn");
+    if (railPrintBtn) railPrintBtn.addEventListener("click", () => window.print());
 
     const replayBtn = document.getElementById("replay-intro-btn");
     if (replayBtn) replayBtn.addEventListener("click", () => playIntroSequence(true));
@@ -1296,23 +1250,24 @@
       else closeMobileNav();
     });
 
-    // Mobile Nav
+    // Mobile Nav Drawer
     const navToggle = document.getElementById("nav-toggle");
-    const primaryNav = document.getElementById("primary-nav");
+    const mobileDrawer = document.getElementById("mobile-nav-drawer");
 
     function closeMobileNav() {
-      primaryNav.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
+      if (mobileDrawer) mobileDrawer.classList.remove("is-open");
+      if (navToggle) navToggle.setAttribute("aria-expanded", "false");
     }
 
-    navToggle.addEventListener("click", () => {
-      const isOpen = primaryNav.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    primaryNav.querySelectorAll(".nav-link").forEach((link) => {
-      link.addEventListener("click", closeMobileNav);
-    });
+    if (navToggle && mobileDrawer) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = mobileDrawer.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mobileDrawer.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", closeMobileNav);
+      });
+    }
 
     // Inline Contact Form
     const contactForm = document.getElementById("contact-form");
@@ -1399,25 +1354,6 @@
         if (uploadInput) uploadInput.value = "";
       });
     }
-
-    // Active section scroll spy
-    const sections = document.querySelectorAll("main section[id]");
-    const navLinks = document.querySelectorAll(".nav-link");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const id = entry.target.getAttribute("id");
-            navLinks.forEach((link) => {
-              link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
-            });
-          });
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-      );
-      sections.forEach((sec) => observer.observe(sec));
-    }
   }
 
   // Initialize
@@ -1426,10 +1362,9 @@
   renderTools();
   renderReflections();
   renderPrinciples();
-  renderReferencesList("all");
   bindEvents();
   initHoverMotionEngine();
-  initReadingProgress();
+  initScrollTracking();
   initScrollReveals();
   playIntroSequence(false);
 })();
