@@ -1,5 +1,13 @@
 // Complete authentic portfolio data extracted from Chu Thị Hoài Thương's 7 Word documents
+// Includes original .docx file links and all 26 verified academic references
 window.PORTFOLIO_DATA = {
+  liveBaseUrl: "https://hoangan131106-hvan.github.io/portfolio-hoai-thuong/",
+  masterDoc: {
+    fileName: "Portfolio_Cong_nghe_so_AI_Hoai_Thuong.docx",
+    path: "assets/docs/Portfolio_Cong_nghe_so_AI_Hoai_Thuong.docx",
+    sizeLabel: "35 KB",
+    label: "Tải bản Word tổng hợp Portfolio (.docx)"
+  },
   student: {
     fullName: "Chu Thị Hoài Thương",
     shortName: "Hoài Thương",
@@ -68,22 +76,22 @@ window.PORTFOLIO_DATA = {
       id: "learned",
       quote:
         "Qua 6 bài tập, mình đã rèn luyện kỹ năng quản lý dữ liệu, tìm kiếm và đánh giá tài liệu, làm việc nhóm trực tuyến, xây dựng Prompt và ứng dụng AI trong học tập, sáng tạo. Mình hiểu rõ hơn cách lựa chọn công cụ phù hợp và vận dụng công nghệ vào từng nhiệm vụ cụ thể.",
-      label: "NHỮNG GÌ ĐÃ HỌC ĐƯỢC",
-      sub: "6 BÀI TẬP THỰC HÀNH"
+      label: "Những gì đã học được",
+      sub: "6 bài tập thực hành"
     },
     {
       id: "challenges",
       quote:
         "Trong quá trình thực hiện, mình gặp khó khăn khi lựa chọn nguồn tài liệu đáng tin cậy, thiết kế Prompt chuẩn xác và kiểm soát chất lượng sản phẩm do AI tạo ra. Sự kiên trì thử nghiệm, đối chiếu nguồn gốc và tự kiểm chứng đã giúp mình làm chủ công cụ hiệu quả hơn.",
-      label: "KHÓ KHĂN & VƯỢT QUA",
-      sub: "TƯ DUY PHẢN BIỆN"
+      label: "Khó khăn & Vượt qua",
+      sub: "Tư duy phản biện"
     },
     {
       id: "future",
       quote:
         "Trong thời gian tới, mình sẽ tiếp tục tìm hiểu công cụ số và AI mới, nâng cao kỹ năng xử lý thông tin và thiết kế học liệu, hướng tới vận dụng vào nghiên cứu khoa học và thiết kế hoạt động dạy học môn Khoa học tự nhiên một cách sáng tạo và có trách nhiệm.",
-      label: "KẾ HOẠCH PHÁT TRIỂN",
-      sub: "ĐỊNH HƯỚNG SƯ PHẠM KHTN"
+      label: "Kế hoạch phát triển",
+      sub: "Định hướng Sư phạm KHTN"
     }
   ],
 
@@ -125,17 +133,178 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
+  // All 26 authentic academic references compiled from Bài tập 02, 04, 05 & 06 Word documents
+  references: [
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Becker, J.P. and Shimada, S. (eds) (1997). <i>The open-ended approach: a new proposal for teaching mathematics</i>. Reston, VA: National Council of Teachers of Mathematics."
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Boaler, J. (1998). ‘Open and closed mathematics: student experiences and understandings’, <i>Journal for Research in Mathematics Education</i>, 29(1), pp. 41–62.",
+      url: "https://doi.org/10.2307/749717"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Bộ Giáo dục và Đào tạo (2018). <i>Chương trình giáo dục phổ thông môn Toán</i> (Ban hành kèm theo Thông tư số 32/2018/TT-BGDĐT ngày 26/12/2018). Hà Nội: Bộ Giáo dục và Đào tạo."
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "HoaTieu.vn (n.d.). <i>PowerPoint Toán 8 bài 25: Phương trình bậc nhất một ẩn</i> (Nguồn mở phổ thông dùng để đối chiếu, xếp hạng D).",
+      url: "https://hoatieu.vn/powerpoint-toan-8-bai-25-phuong-trinh-bac-nhat-mot-an-227632"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Nguyễn Ái Quốc &amp; Nguyễn Phúc Anh Thư (2026). ‘Dạy học giải các bài toán bằng cách lập phương trình (Toán 8) nhằm bồi dưỡng năng lực giải quyết vấn đề toán học cho học sinh’, <i>Tạp chí Giáo dục</i>, 26(Số đặc biệt 4), pp. 106–110.",
+      url: "https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/5127"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Nguyễn Bá Kim (2015). <i>Phương pháp dạy học môn Toán</i>. Hà Nội: NXB Đại học Sư phạm."
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Nguyễn Dương Hoàng &amp; Trương Minh Kha (2026). ‘Thiết kế tình huống dạy học chủ đề Phương trình và Hệ phương trình nhằm phát triển năng lực vận dụng toán học vào thực tiễn cho học sinh lớp 9’, <i>Tạp chí Khoa học Đại học Đồng Tháp</i>, 15(04S), pp. 60–74.",
+      url: "https://doi.org/10.52714/dthu.sch.3337.1994"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Nguyễn Trung Hiếu &amp; Lê Thị Phương Thảo (2025). ‘Thiết kế tình huống dạy học theo hướng phát triển năng lực tư duy và lập luận toán học trong dạy học chủ đề Phương trình – Toán 8’, <i>Tạp chí Khoa học Đại học Đồng Tháp</i>, 14(07S), pp. 235–249.",
+      url: "https://doi.org/10.52714/dthu.14.07S.2025.1718"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "OECD (2023). <i>PISA 2022 assessment and analytical framework</i>. Paris: OECD Publishing.",
+      url: "https://doi.org/10.1787/dfe0bf9c-en"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Palm, T. (2008). ‘Impact of authenticity on sense making in word problem solving’, <i>Educational Studies in Mathematics</i>, 67(1), pp. 37–58.",
+      url: "https://doi.org/10.1007/s10649-007-9083-3"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Pehkonen, E. (1997). ‘Introduction to the concept “open-ended problem”’, in <i>Use of open-ended problems in mathematics classroom</i>, Research Report 176. Helsinki: University of Helsinki, pp. 7–11.",
+      url: "https://files.eric.ed.gov/fulltext/ED419714.pdf"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Pólya, G. (1945). <i>How to solve it: a new aspect of mathematical method</i>. Princeton, NJ: Princeton University Press."
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Schukajlow, S., Krawitz, J., Kanefke, J., Blum, W. &amp; Rakoczy, K. (2023). ‘Open modelling problems: cognitive barriers and instructional prompts’, <i>Educational Studies in Mathematics</i>, 114(3), pp. 417–438.",
+      url: "https://doi.org/10.1007/s10649-023-10265-6"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Stein, M.K., Grover, B.W. &amp; Henningsen, M. (1996). ‘Building student capacity for mathematical thinking and reasoning: an analysis of mathematical tasks used in reform classrooms’, <i>American Educational Research Journal</i>, 33(2), pp. 455–488.",
+      url: "https://doi.org/10.3102/00028312033002455"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Trần Vui (2014). ‘Lesson study as a means to innovation for good practices in teaching and learning mathematics in Vietnam’, <i>VNU Journal of Science: Education Research</i>, 30(4), pp. 31–40.",
+      url: "https://js.vnu.edu.vn/ER/article/view/302/288"
+    },
+    {
+      exercise: "bt2",
+      exerciseLabel: "Bài 02",
+      citationHtml: "Yeo, J.B.W. (2017). ‘Development of a framework to characterise the openness of mathematical tasks’, <i>International Journal of Science and Mathematics Education</i>, 15(1), pp. 175–191.",
+      url: "https://doi.org/10.1007/s10763-015-9675-9"
+    },
+    {
+      exercise: "bt4",
+      exerciseLabel: "Bài 04",
+      citationHtml: "Nguyễn, T. T. N. (2024). ‘Tổng quan nghiên cứu về ứng dụng ChatGPT trong dạy học và đánh giá ứng dụng ChatGPT vào việc thiết kế bài giảng’, <i>Tạp chí Giáo dục</i>, 24(Đặc biệt 9), pp. 21–26.",
+      url: "https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/view/2190"
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "Báo Nhân Dân điện tử (2026, 25 tháng 11). <i>Nền móng cho nhân lực khoa học, công nghệ</i>.",
+      url: "https://nhandan.vn/nen-mong-cho-nhan-luc-khoa-hoc-cong-nghe-post1005442.html"
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "Bộ Giáo dục và Đào tạo (2018). <i>Chương trình giáo dục phổ thông môn Khoa học tự nhiên</i> (Ban hành kèm theo Thông tư số 32/2018/TT-BGDĐT ngày 26/12/2018)."
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "Bộ Giáo dục và Đào tạo (2020). <i>Công văn số 3089/BGDĐT-GDTrH ngày 14 tháng 8 năm 2020 về việc triển khai thực hiện giáo dục STEM trong giáo dục trung học</i>."
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "Bybee, R. W. (2015). <i>The BSCS 5E instructional model: Creating teachable moments</i>. NSTA Press."
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "Google (2026). <i>Gemini</i> [Mô hình AI tạo sinh hỗ trợ tìm kiếm số liệu thực chứng].",
+      url: "https://gemini.google.com"
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "Kelley, T. R. &amp; Knowles, J. G. (2016). ‘A conceptual framework for integrated STEM education’, <i>International Journal of STEM Education</i>, 3, Article 11.",
+      url: "https://doi.org/10.1186/s40594-016-0046-z"
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "Miao, F. &amp; Holmes, W. (2023). <i>Guidance for generative AI in education and research</i>. Paris: UNESCO.",
+      url: "https://doi.org/10.54675/EWZM9535"
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "OpenAI (2026). <i>ChatGPT</i> [Mô hình ngôn ngữ lớn hỗ trợ xây dựng kịch bản và dàn ý học thuật].",
+      url: "https://chatgpt.com"
+    },
+    {
+      exercise: "bt5",
+      exerciseLabel: "Bài 05",
+      citationHtml: "xAI (2026). <i>Grok 2</i> [Công cụ AI gợi ý định hướng thị giác 3D Isometric và bảng màu].",
+      url: "https://x.com/i/grok"
+    }
+  ],
+
   projects: [
     {
       id: "bt1",
-      number: "Bài tập 01",
+      number: "Bài thực hành 01",
+      shortNum: "BT 01",
+      waxSeal: "File Explorer",
       category: "data",
       categoryLabel: "DỮ LIỆU & LƯU TRỮ",
-      shortTitle: "TỔ CHỨC DỮ LIỆU CÁ NHÂN",
+      shortTitle: "Tổ chức dữ liệu cá nhân",
       impactStat: "5 nhóm thư mục · 30 bước Explorer",
-      toolsUsed: ["Windows Explorer", "Google Drive", "OneDrive"],
-      title: "Tổ chức và Quản lý Dữ liệu Cá nhân Khoa học",
+      toolsUsed: ["Windows File Explorer", "Google Drive", "OneDrive"],
+      title: "Tổ chức và quản lý dữ liệu cá nhân khoa học",
       sourceFile: "tmpyqw2dz_thuchanh_chuthihoaithuong.docx",
+      docFile: {
+        name: "BaiTap01_ThucHanh_QuanLyDuLieu_ChuThiHoaiThuong.docx",
+        path: "assets/docs/BaiTap01_ThucHanh_QuanLyDuLieu_ChuThiHoaiThuong.docx",
+        size: "2.6 MB",
+        title: "Báo cáo thực hành quản lý tệp tin & thư mục (30 ảnh minh chứng)"
+      },
       summary:
         "Xây dựng hệ thống thư mục DU_LIEU_CA_NHAN gồm 5 phân nhóm rõ ràng, thực hành đầy đủ quy trình thao tác tệp trên File Explorer và thiết lập phương án sao lưu kép trên Google Drive & OneDrive.",
       objective:
@@ -179,18 +348,26 @@ window.PORTFOLIO_DATA = {
           caption: "Thực hành xóa tệp và khôi phục dữ liệu an toàn từ Recycle Bin"
         }
       ],
-      cardStyle: "dark-olive"
+      cardStyle: "dark-rose"
     },
     {
       id: "bt2",
-      number: "Bài tập 02",
+      number: "Bài thực hành 02",
+      shortNum: "BT 02",
+      waxSeal: "16 Nguồn tin",
       category: "data",
       categoryLabel: "NGHIÊN CỨU HỌC THUẬT",
-      shortTitle: "TÌM KIẾM & ĐÁNH GIÁ THÔNG TIN",
+      shortTitle: "Tìm kiếm & đánh giá thông tin",
       impactStat: "16 nguồn · 7 nguồn Hạng A",
       toolsUsed: ["Google Scholar", "OpenAlex", "ERIC", "VNU-LIC"],
-      title: "Tìm kiếm và Đánh giá Độ tin cậy 16 Nguồn Học thuật",
+      title: "Tìm kiếm và đánh giá độ tin cậy 16 nguồn học thuật",
       sourceFile: "tmp9zhfch_25010163_chuthihoaithuong_baocaotimkiemdanhgiathongtin.docx",
+      docFile: {
+        name: "BaiTap02_TimKiemDanhGiaThongTin_ChuThiHoaiThuong.docx",
+        path: "assets/docs/BaiTap02_TimKiemDanhGiaThongTin_ChuThiHoaiThuong.docx",
+        size: "34 KB",
+        title: "Báo cáo tìm kiếm và đánh giá thông tin học thuật (kèm 3 bảng & 16 tài liệu)"
+      },
       summary:
         "Khai thác 40 tài liệu tiềm năng từ Google Scholar, OpenAlex, ERIC và VNU-LIC về chủ đề Bài toán mở gắn thực tiễn trong dạy học Phương trình (Toán 8), sàng lọc và chấm điểm xếp hạng độ tin cậy 16 nguồn theo khung 5 tiêu chí (thang 15 điểm).",
       objective:
@@ -204,12 +381,6 @@ window.PORTFOLIO_DATA = {
         "Truy vấn từ khóa tiếng Việt (“bài toán mở”, “tình huống” AND “phương trình” AND “Toán 8”) và tiếng Anh (“open-ended problem*” AND mathematics, “open modelling problems”, “cognitive demand”) trên Google Scholar, OpenAlex, ERIC, VNU-LIC cùng kỹ thuật lần theo danh mục tham khảo (snowballing).",
         "Sàng lọc từ khoảng 40 tài liệu xuống 16 nguồn đại diện (9 bài báo khoa học, 3 sách chuyên khảo, 1 báo cáo nghiên cứu, 2 văn bản/khung chính thức và 1 nguồn mở đối chiếu).",
         "Chấm điểm theo 5 tiêu chí (Tác giả, Cơ quan xuất bản, Phương pháp nghiên cứu, Trích dẫn tra cứu trên OpenAlex ngày 26/10/2026, Tính cập nhật — mỗi tiêu chí 1–3 điểm, tổng 15 điểm)."
-      ],
-      rubricSummary: [
-        { rank: "Hạng A (13–15đ)", count: "7 nguồn", meaning: "Rất tin cậy — dùng làm căn cứ học thuật chính" },
-        { rank: "Hạng B (10–12đ)", count: "8 nguồn", meaning: "Tin cậy — sử dụng có đối chiếu bối cảnh" },
-        { rank: "Hạng C (7–9đ)", count: "0 nguồn", meaning: "Tham khảo có điều kiện" },
-        { rank: "Hạng D (≤ 6đ)", count: "1 nguồn", meaning: "Không dùng làm căn cứ học thuật (chỉ đối chiếu)" }
       ],
       sourcesTable: [
         { stt: 1, doc: "Bộ GD&ĐT (2018) – Chương trình GDPT môn Toán", scores: "3·3·3·3·3", total: 15, rank: "A", note: "Văn bản gốc quy định yêu cầu cần đạt Phương trình lớp 8 & năng lực GQVĐ" },
@@ -232,18 +403,26 @@ window.PORTFOLIO_DATA = {
       outcome:
         "Đúc kết 3 bài học quan trọng: (1) Cần kết hợp đa cơ sở dữ liệu (dùng OpenAlex mở thay Microsoft Academic đã ngừng); (2) Kỹ thuật snowballing giúp lần ra tài liệu gốc kinh điển; (3) Điểm số đánh giá phải đặt trong vai trò của tài liệu và không chỉ nhìn vào lượt trích dẫn.",
       evidenceImages: [],
-      cardStyle: "ivory-light"
+      cardStyle: "blush-light"
     },
     {
       id: "bt3",
-      number: "Bài tập 03",
+      number: "Bài thực hành 03",
+      shortNum: "BT 03",
+      waxSeal: "Nhóm 15",
       category: "collab",
       categoryLabel: "CỘNG TÁC TRỰC TUYẾN",
-      shortTitle: "DỰ ÁN NHÓM 15 · TRELLO & DOCS",
+      shortTitle: "Dự án Nhóm 15 · Trello & Docs",
       impactStat: "5 thành viên · 3 nền tảng cộng tác",
       toolsUsed: ["Trello", "Google Docs", "Google Drive", "Zalo"],
-      title: "Ứng dụng Công cụ Hợp tác Trực tuyến trong Dự án Nhóm 15",
+      title: "Ứng dụng công cụ hợp tác trực tuyến trong dự án Nhóm 15",
       sourceFile: "tmpvikbwb_cns_qhs_baitapnhom15_25010163_chuthihoaithuong.docx",
+      docFile: {
+        name: "BaiTap03_HopTacTrucTuyen_Nhom15_ChuThiHoaiThuong.docx",
+        path: "assets/docs/BaiTap03_HopTacTrucTuyen_Nhom15_ChuThiHoaiThuong.docx",
+        size: "1.1 MB",
+        title: "Báo cáo thực hành công cụ hợp tác trực tuyến — Nhóm 15"
+      },
       summary:
         "Phối hợp cùng 5 thành viên Nhóm 15 trong 1 tuần (09/11 – 15/11/2026) xây dựng Tài liệu ôn tập & Kế hoạch học tập môn Công nghệ số và AI thông qua Trello, Google Docs, Google Drive và Zalo Group.",
       objective:
@@ -253,7 +432,7 @@ window.PORTFOLIO_DATA = {
       teamInfo:
         "Nhóm 15 (5 thành viên): Bùi Đức Toàn, Chu Thị Hoài Thương, Văn Hà Tiên, Vũ Thùy Trang, Chu Vân Anh · Thời gian triển khai: 09/11 – 15/11/2026.",
       process: [
-        "Quản lý tiến độ bằng Trello: Tạo board “Ôn tập Nhập môn Công nghệ số và Trí tuệ nhân tạo - Nhóm 15” với 3 cột Cần làm, Đang thực hiện, Hoàn thành; gắn thẻ cá nhân @25010163hoaithuong cùng deadline rõ ràng cho 3 đầu việc (tìm tài liệu, biên soạn nội dung, sưu tầm ảnh minh họa).",
+        "Quản lý tiến độ bằng Trello: Tạo board “Ôn tập Nhập môn Công nghệ số và Trí tuệ nhân tạo - Nhóm 15” với 3 cột Cần làm, Đang thực hiện, Hoàn thành; gắn thẻ cá nhân @25010163hoaithuong cùng deadline rõ ràng cho 3 đầu việc.",
         "Đồng biên soạn trên Google Docs: Trực tiếp soạn thảo mục “1. Khái niệm cơ bản về công nghệ số”, sử dụng tính năng Bình luận (Comments) để góp ý cho các phần của thành viên khác và theo dõi lịch sử phiên bản.",
         "Tổ chức kho tệp trên Google Drive: Tạo thư mục chính chia làm 3 thư mục con (Tài liệu chính, Hình ảnh minh họa, File phụ) và phân quyền chỉnh sửa minh bạch cho cả 5 thành viên.",
         "Kết hợp Zalo Group để trao đổi nhanh, nhắc tiến độ và giải quyết kịp thời tình huống xung đột chỉnh sửa đồng thời."
@@ -296,14 +475,22 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "bt4",
-      number: "Bài tập 04",
+      number: "Bài thực hành 04",
+      shortNum: "BT 04",
+      waxSeal: "9 Prompts",
       category: "collab",
       categoryLabel: "PROMPT ENGINEERING",
-      shortTitle: "KỸ NĂNG VIẾT PROMPT HIỆU QUẢ",
+      shortTitle: "Kỹ năng viết Prompt hiệu quả",
       impactStat: "9 Prompts · Tác vụ 2 đạt 20/20đ",
       toolsUsed: ["ChatGPT", "Role Prompting", "Chain-of-Thought", "Few-shot"],
-      title: "Phát triển Kỹ năng Viết Prompt Hiệu quả trong Học tập",
+      title: "Phát triển kỹ năng viết Prompt hiệu quả trong học tập",
       sourceFile: "tmpqvtjrk_cns_ctht.docx",
+      docFile: {
+        name: "BaiTap04_KyNangVietPrompt_ChuThiHoaiThuong.docx",
+        path: "assets/docs/BaiTap04_KyNangVietPrompt_ChuThiHoaiThuong.docx",
+        size: "3.3 MB",
+        title: "Báo cáo thực hành kỹ năng viết Prompt (9 câu lệnh & 32 ảnh đối chứng)"
+      },
       summary:
         "Thiết kế và thực nghiệm đối chứng 9 phiên bản prompt (Cơ bản – Cải tiến – Nâng cao) trên ChatGPT cho 3 tác vụ học tập Sư phạm, đánh giá định lượng theo 4 tiêu chí và tổng hợp bộ 8 nguyên tắc viết Prompt.",
       objective:
@@ -430,14 +617,16 @@ window.PORTFOLIO_DATA = {
           caption: "Minh chứng thử nghiệm Tác vụ 3: Bộ câu hỏi ôn tập Phương trình bậc nhất một ẩn Toán 8"
         }
       ],
-      cardStyle: "olive-accent"
+      cardStyle: "rose-soft"
     },
     {
       id: "bt5",
-      number: "Bài tập 05",
+      number: "Bài thực hành 05",
+      shortNum: "BT 05",
+      waxSeal: "Gen AI STEM",
       category: "ai",
       categoryLabel: "AI SÁNG TẠO & STEM",
-      shortTitle: "INFOGRAPHIC STEM ĐA NỀN TẢNG",
+      shortTitle: "Infographic STEM đa nền tảng",
       impactStat: "3 AI phối hợp · Draft 1 → Canva A4",
       toolsUsed: ["ChatGPT", "Gemini", "Grok 2", "Canva"],
       beforeAfter: {
@@ -446,19 +635,25 @@ window.PORTFOLIO_DATA = {
         afterSrc: "assets/evidence/bt5_canva_infographic.png",
         afterLabel: "Sau · Infographic A4 hoàn thiện (Canva)"
       },
-      title: "Ứng dụng AI Tạo sinh Thiết kế Học liệu Trực quan & Infographic STEM",
+      title: "Ứng dụng AI tạo sinh thiết kế học liệu trực quan & Infographic STEM",
       sourceFile: "tmptbyxqn_btcns_chuong5_chuthihoaithuong.docx",
+      docFile: {
+        name: "BaiTap05_AISangTao_InfographicSTEM_ChuThiHoaiThuong.docx",
+        path: "assets/docs/BaiTap05_AISangTao_InfographicSTEM_ChuThiHoaiThuong.docx",
+        size: "6.9 MB",
+        title: "Báo cáo chiến lược ứng dụng AI tạo sinh thiết kế mô hình dạy học STEM/KHTN"
+      },
       summary:
-        "Điều phối 3 công cụ AI tạo sinh (ChatGPT xây kịch bản, Gemini truy xuất số liệu STEM thực chứng, Grok 2 định hướng 3D Isometric & bảng màu) theo nguyên tắc “con người trong vòng lặp” để hoàn thiện Infographic A4 trên Canva và ý tưởng storyboard STEM/KHTN.",
+        "Điều phối 3 công cụ AI tạo sinh (ChatGPT xây kịch bản, Gemini truy xuất số liệu STEM thực chứng, Grok 2 định hướng 3D Isometric & bảng màu) theo nguyên tắc “con người trong vòng lặp” để hoàn thiện Infographic A4 trên Canva.",
       objective:
         "Rèn luyện năng lực phối hợp đa nền tảng AI tạo sinh để thiết kế sản phẩm học tập trực quan phục vụ dạy học tích hợp STEM và mô phỏng thí nghiệm Khoa học tự nhiên.",
       deliverables:
-        "Báo cáo chiến lược ứng dụng AI tạo sinh (kèm ma trận đối chiếu ChatGPT – Gemini – Grok 2), Draft 1 trên Illustrator, Poster Infographic A4 hoàn thiện trên Canva, và định hướng storyboard video “Hành trình khám phá AI và Công nghệ số trong dạy học KHTN”.",
+        "Báo cáo chiến lược ứng dụng AI tạo sinh (kèm ma trận đối chiếu ChatGPT – Gemini – Grok 2), Draft 1 trên Illustrator, Poster Infographic A4 hoàn thiện trên Canva và định hướng storyboard video KHTN.",
       process: [
         "Thiết lập nguyên tắc “Con người trong vòng lặp” theo khuyến nghị UNESCO (Miao & Holmes, 2023) gắn với CT KHTN 2018 và Công văn 3089 về giáo dục STEM.",
         "ChatGPT (Văn bản): Đóng vai Chuyên gia PPDH tích hợp xây dựng kịch bản poster 4 khối và thông điệp “AI hỗ trợ kiến tạo học liệu – Thực nghiệm kiểm chứng tri thức – Giáo viên làm chủ quá trình sư phạm”.",
         "Gemini (Dữ liệu): Truy xuất và đối chiếu nguồn thực chứng từ Báo Nhân Dân điện tử (2026) — năm 2026 có 212.601/633.415 thí sinh xác nhận nhập học nhóm ngành STEM (33,56%), tổng quy mô 848.286 người học.",
-        "Grok 2 (Thị giác): Tư vấn prompt 3D Isometric và bảng màu HEX; sau đó sinh viên trực tiếp biên tập trên Canva, khắc phục lỗi chữ AI, mở rộng quy trình 4 bước thành 5 bước (B1–B5) và bổ sung khối Liêm chính học thuật – Trích dẫn chuẩn APA/IEEE/Harvard."
+        "Grok 2 (Thị giác): Tư vấn prompt 3D Isometric và bảng màu HEX; sau đó sinh viên trực tiếp biên tập trên Canva, khắc phục lỗi chữ AI, mở rộng quy trình 4 bước thành 5 bước (B1–B5) và bổ sung khối Liêm chính học thuật."
       ],
       aiMatrix: [
         {
@@ -505,14 +700,22 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "bt6",
-      number: "Bài tập 06",
+      number: "Bài thực hành 06",
+      shortNum: "BT 06",
+      waxSeal: "Liêm chính AI",
       category: "ai",
       categoryLabel: "ĐẠO ĐỨC & LIÊM CHÍNH SỐ",
-      shortTitle: "SỬ DỤNG AI CÓ TRÁCH NHIỆM",
+      shortTitle: "Sử dụng AI có trách nhiệm",
       impactStat: "7 nguyên tắc · Chính sách ĐHQGHN",
       toolsUsed: ["ChatGPT", "Chính sách ĐHQGHN", "Infographic"],
-      title: "Sử dụng AI Có trách nhiệm & Bộ 7 Nguyên tắc Liêm chính Học thuật",
+      title: "Sử dụng AI có trách nhiệm & Bộ 7 nguyên tắc liêm chính học thuật",
       sourceFile: "tmpbnbqri_cns_baitap6_chuthihoaithuong_25010163.docx",
+      docFile: {
+        name: "BaiTap06_AICoTrachNhiem_ChuThiHoaiThuong.docx",
+        path: "assets/docs/BaiTap06_AICoTrachNhiem_ChuThiHoaiThuong.docx",
+        size: "861 KB",
+        title: "Báo cáo thực hành sử dụng AI có trách nhiệm & Bộ 7 nguyên tắc cá nhân"
+      },
       summary:
         "Tìm hiểu chính sách AI của ĐHQGHN, thực hành lập dàn ý tiểu luận “Vai trò của thí nghiệm ảo trong dạy học KHTN THCS” có khai báo AI minh bạch, phân tích 3 vấn đề đạo đức học thuật và thiết kế Infographic Bộ 7 nguyên tắc cá nhân.",
       objective:

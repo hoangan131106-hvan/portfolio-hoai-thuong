@@ -1,5 +1,5 @@
 // Interactive Portfolio Controller — Chu Thị Hoài Thương
-// Bloomy Floating Pastel Card Architecture + Per-Section Cursor Hover Motion Engine
+// Floating Pastel Pink Card Layout + Reference Academic Presentation + .docx Word Attachments & 26 References
 (function () {
   "use strict";
 
@@ -33,7 +33,8 @@
     scholar: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/></svg>`,
     book: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
     compass: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
-    sprout: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V10"/><path d="M12 13C7 13 4 10 4 5c5 0 8 3 8 8z"/><path d="M12 10c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg>`
+    sprout: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V10"/><path d="M12 13C7 13 4 10 4 5c5 0 8 3 8 8z"/><path d="M12 10c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg>`,
+    docTiny: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`
   };
 
   function escapeHtml(str) {
@@ -42,6 +43,11 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function buildOfficeViewerUrl(relPath) {
+    const publicUrl = `${data.liveBaseUrl}${relPath}`;
+    return `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(publicUrl)}`;
   }
 
   function copyTextToClipboard(text) {
@@ -61,13 +67,12 @@
     });
   }
 
-  // Bespoke palette-harmonized thumbnail preview for each exercise
   function buildProjectThumbnail(project) {
-    const shortNum = project.number.replace("Bài tập ", "BT ");
+    const shortNum = project.shortNum || project.number;
 
     if (project.id === "bt1") {
       return `
-        <div class="project-thumb project-thumb--dark-olive">
+        <div class="project-thumb project-thumb--dark-rose">
           <div class="thumb-top-row">
             <span>${escapeHtml(shortNum)}</span>
             <span class="thumb-badge">5 THƯ MỤC</span>
@@ -84,7 +89,7 @@
 
     if (project.id === "bt2") {
       return `
-        <div class="project-thumb project-thumb--ivory-light">
+        <div class="project-thumb project-thumb--blush-light">
           <div class="thumb-top-row">
             <span>${escapeHtml(shortNum)}</span>
             <span class="thumb-badge">16 NGUỒN</span>
@@ -94,7 +99,7 @@
             <div class="mini-score-bars">
               <div class="mini-bar-row"><span>Hạng A</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:88%"></div></div><span>7 nguồn</span></div>
               <div class="mini-bar-row"><span>Hạng B</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:96%"></div></div><span>8 nguồn</span></div>
-              <div class="mini-bar-row"><span>Hạng D</span><div class="mini-bar-track"><div class="mini-bar-fill mini-bar-fill--pink" style="width:16%"></div></div><span>1 nguồn</span></div>
+              <div class="mini-bar-row"><span>Hạng D</span><div class="mini-bar-track"><div class="mini-bar-fill mini-bar-fill--soft" style="width:16%"></div></div><span>1 nguồn</span></div>
             </div>
           </div>
         </div>
@@ -111,8 +116,8 @@
           <p class="thumb-headline">Điều phối cộng tác Trello &amp; Google Docs</p>
           <div class="thumb-mini-viz">
             <div class="mini-kanban">
-              <div class="mini-kanban-col"><strong>Cần làm</strong><div class="mini-kanban-bar"></div><div class="mini-kanban-bar mini-kanban-bar--pink"></div></div>
-              <div class="mini-kanban-col"><strong>Đang làm</strong><div class="mini-kanban-bar mini-kanban-bar--pink"></div><div class="mini-kanban-bar"></div></div>
+              <div class="mini-kanban-col"><strong>Cần làm</strong><div class="mini-kanban-bar"></div><div class="mini-kanban-bar mini-kanban-bar--deep"></div></div>
+              <div class="mini-kanban-col"><strong>Đang làm</strong><div class="mini-kanban-bar mini-kanban-bar--deep"></div><div class="mini-kanban-bar"></div></div>
               <div class="mini-kanban-col"><strong>Hoàn tất</strong><div class="mini-kanban-bar"></div><div class="mini-kanban-bar"></div></div>
             </div>
           </div>
@@ -122,7 +127,7 @@
 
     if (project.id === "bt4") {
       return `
-        <div class="project-thumb project-thumb--olive-accent">
+        <div class="project-thumb project-thumb--rose-soft">
           <div class="thumb-top-row">
             <span>${escapeHtml(shortNum)}</span>
             <span class="thumb-badge">9 PROMPTS</span>
@@ -174,7 +179,7 @@
     `;
   }
 
-  // Render Bloomy-Style Rounded Vertical Exercise Cards
+  // Render 6 Exercise Cards with direct original Word (.docx) attachment link
   const projectsGrid = document.getElementById("projects-grid");
 
   function renderProjects(filter) {
@@ -185,17 +190,20 @@
     projectsGrid.innerHTML = list
       .map(
         (project, idx) => `
-        <button type="button" class="project-card" data-project-id="${escapeHtml(project.id)}" data-stagger style="--stagger-i:${idx}" aria-label="Xem báo cáo chi tiết ${escapeHtml(project.number)}: ${escapeHtml(project.title)}">
+        <article class="project-card" role="button" tabindex="0" data-project-id="${escapeHtml(project.id)}" data-stagger style="--stagger-i:${idx}" aria-label="Mở báo cáo chi tiết ${escapeHtml(project.number)}: ${escapeHtml(project.title)}">
           ${buildProjectThumbnail(project)}
-          <span class="project-card-body">
-            <span class="project-meta-title">${escapeHtml(project.shortTitle)}</span>
-            <span class="project-meta-impact">${escapeHtml(project.impactStat || "")}</span>
-            <span class="project-card-foot">
-              <span class="project-cat-tag">${escapeHtml(project.categoryLabel)}</span>
+          <div class="project-card-body">
+            <h3 class="project-meta-title">${escapeHtml(project.shortTitle)}</h3>
+            <p class="project-meta-impact">${escapeHtml(project.impactStat || "")}</p>
+            <div class="project-card-foot">
+              <a class="doc-quick-link" href="${escapeHtml(project.docFile.path)}" download="${escapeHtml(project.docFile.name)}" data-stop-card="true" title="Tải tệp Word bản gốc (${escapeHtml(project.docFile.size)})">
+                ${ICONS.docTiny}
+                <span>Word gốc (${escapeHtml(project.docFile.size)})</span>
+              </a>
               <span class="round-arrow-badge" aria-hidden="true">→</span>
-            </span>
-          </span>
-        </button>
+            </div>
+          </div>
+        </article>
       `
       )
       .join("");
@@ -247,7 +255,7 @@
             <span class="reflection-avatar" aria-hidden="true">${icons[idx] || ICONS.sparkles}</span>
             <div class="reflection-meta">
               <strong>${escapeHtml(item.label)}</strong>
-              <span class="reflection-stars" aria-label="${escapeHtml(item.sub)}">✦ ${escapeHtml(item.sub)}</span>
+              <span class="reflection-stars">✦ ${escapeHtml(item.sub)}</span>
             </div>
           </div>
           <p class="reflection-text">${escapeHtml(item.quote)}</p>
@@ -271,6 +279,24 @@
         </li>
       `
       )
+      .join("");
+  }
+
+  // Render Global References List (Reference Site Academic Format)
+  function renderReferencesList(filterKey) {
+    const listEl = document.getElementById("global-refs-list");
+    if (!listEl) return;
+    const refs = filterKey === "all"
+      ? data.references
+      : data.references.filter((r) => r.exercise === filterKey);
+
+    listEl.innerHTML = refs
+      .map((ref) => {
+        const linkPart = ref.url
+          ? ` <a class="ref-url-link" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.url)}</a>`
+          : "";
+        return `<li><span class="ref-ex-tag">${escapeHtml(ref.exerciseLabel)}</span>${ref.citationHtml}${linkPart}</li>`;
+      })
       .join("");
   }
 
@@ -302,12 +328,36 @@
     }
   }
 
-  // Tabbed Case Study Detail Modal (Preserves 100% of all 7 Word Docs + Interactive Labs)
+  // Build Reference-Style Academic Case Study Modal (Roman Subheadings, Word .docx Card, Collapsible Refs)
   function buildProjectDetailBody(project) {
     const overviewParts = [];
     const dataParts = [];
     const evidenceParts = [];
+    const projectRefs = data.references.filter((r) => r.exercise === project.id);
 
+    // Prominent Original Word Document (.docx) Attachment Banner (Always visible at top of Case Study)
+    const viewerUrl = buildOfficeViewerUrl(project.docFile.path);
+    const wordBannerHtml = `
+      <div class="word-attach-box">
+        <div class="word-attach-info">
+          <span class="word-icon-badge" aria-hidden="true">DOCX</span>
+          <div>
+            <h4>Tệp Word bản gốc: ${escapeHtml(project.docFile.title)}</h4>
+            <p>${escapeHtml(project.docFile.name)} · Dung lượng ${escapeHtml(project.docFile.size)}</p>
+          </div>
+        </div>
+        <div class="word-attach-actions">
+          <a class="pill-btn pill-btn--pink pill-btn--sm" href="${escapeHtml(project.docFile.path)}" download="${escapeHtml(project.docFile.name)}">
+            <span>Tải Word gốc (.docx)</span>
+          </a>
+          <a class="pill-btn pill-btn--outline pill-btn--sm" href="${escapeHtml(viewerUrl)}" target="_blank" rel="noopener noreferrer">
+            <span>Xem trực tuyến ↗</span>
+          </a>
+        </div>
+      </div>
+    `;
+
+    // TAB 1: OVERVIEW & ACADEMIC PROCESS (Roman Numeral Subheadings like Reference Site)
     if (project.toolsUsed && project.toolsUsed.length) {
       overviewParts.push(`
         <div class="case-tool-strip" aria-label="Công cụ và kỹ thuật áp dụng">
@@ -317,14 +367,17 @@
     }
 
     overviewParts.push(`
-      <div class="case-summary-grid">
-        <div class="case-info-box">
-          <p class="case-box-label">Mục tiêu bài tập</p>
-          <p>${escapeHtml(project.objective)}</p>
-        </div>
-        <div class="case-info-box case-info-box--pink">
-          <p class="case-box-label">Sản phẩm minh chứng</p>
-          <p>${escapeHtml(project.deliverables)}</p>
+      <div class="acad-card">
+        <h3 class="acad-sub-h">I. Mục tiêu &amp; Sản phẩm minh chứng</h3>
+        <div class="case-summary-grid">
+          <div class="case-info-box">
+            <p class="case-box-label">Mục tiêu bài tập</p>
+            <p>${escapeHtml(project.objective)}</p>
+          </div>
+          <div class="case-info-box case-info-box--pink">
+            <p class="case-box-label">Sản phẩm minh chứng</p>
+            <p>${escapeHtml(project.deliverables)}</p>
+          </div>
         </div>
       </div>
     `);
@@ -348,8 +401,8 @@
     }
 
     overviewParts.push(`
-      <div>
-        <h3 class="case-block-title">Quá trình thực hiện</h3>
+      <div class="acad-card">
+        <h3 class="acad-sub-h">II. Quá trình thực hiện</h3>
         <ul class="case-list">
           ${project.process.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
         </ul>
@@ -357,16 +410,41 @@
     `);
 
     overviewParts.push(`
-      <div class="case-info-box case-info-box--pink">
-        <p class="case-box-label">Kết quả &amp; Bài học rút ra</p>
-        <p>${escapeHtml(project.outcome)}</p>
+      <div class="quote-callout">
+        <p class="case-box-label">III. Kết quả &amp; Bài học rút ra</p>
+        <p><i>${escapeHtml(project.outcome)}</i></p>
       </div>
     `);
 
+    // Collapsible Exercise-Specific Academic References Accordion (Reference Site Pattern)
+    if (projectRefs.length > 0) {
+      overviewParts.push(`
+        <div class="acad-acc" data-inline-acc>
+          <button type="button" class="acad-acc-head" aria-expanded="false">
+            <span class="acad-acc-title">IV. Tài liệu tham khảo của bài tập (${projectRefs.length} nguồn)</span>
+            <span class="acad-acc-state">Mở rộng ▸</span>
+          </button>
+          <div class="acad-acc-body" hidden>
+            <ol class="refs-list">
+              ${projectRefs
+                .map((r) => {
+                  const link = r.url
+                    ? ` <a class="ref-url-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.url)}</a>`
+                    : "";
+                  return `<li>${r.citationHtml}${link}</li>`;
+                })
+                .join("")}
+            </ol>
+          </div>
+        </div>
+      `);
+    }
+
+    // TAB 2: DATA & INTERACTIVE MODULES
     if (project.folderTree) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">Cấu trúc thư mục chuẩn hóa</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">I. Cấu trúc thư mục chuẩn hóa</h3>
           <div class="folder-tree-box">
             ${project.folderTree
               .map(
@@ -385,14 +463,14 @@
 
     if (project.explorerSteps) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">Quy trình thực hành Windows File Explorer</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">II. Quy trình thực hành Windows File Explorer</h3>
           <div class="data-table-wrap">
             <table class="editorial-table">
               <thead><tr><th>Nhóm thao tác</th><th>Chi tiết thực hành</th></tr></thead>
               <tbody>
                 ${project.explorerSteps
-                  .map((row) => `<tr><td><strong>${escapeHtml(row.step)}</strong></td><td>${escapeHtml(row.detail)}</td></tr>`)
+                  .map((row) => `<tr><td><b>${escapeHtml(row.step)}</b></td><td>${escapeHtml(row.detail)}</td></tr>`)
                   .join("")}
               </tbody>
             </table>
@@ -403,13 +481,13 @@
 
     if (project.sourcesTable) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">Bảng xếp hạng độ tin cậy 16 nguồn học thuật (Thang 15 điểm)</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">Bảng xếp hạng độ tin cậy 16 nguồn học thuật (Thang 15 điểm)</h3>
           <div class="rank-filter-bar" role="group" aria-label="Lọc nguồn theo xếp hạng độ tin cậy">
             <button type="button" class="prompt-pill is-active" data-rank-filter="ALL">Tất cả (16)</button>
             <button type="button" class="prompt-pill" data-rank-filter="A">Hạng A · Rất tin cậy (7)</button>
             <button type="button" class="prompt-pill" data-rank-filter="B">Hạng B · Tin cậy (8)</button>
-            <button type="button" class="prompt-pill" data-rank-filter="D">Hạng D · Chỉ đối chiếu (1)</button>
+            <button type="button" class="prompt-pill" data-rank-filter="D">Hạng D · Đối chiếu (1)</button>
           </div>
           <div class="data-table-wrap">
             <table class="editorial-table" id="bt2-sources-table">
@@ -429,7 +507,7 @@
                     (row) => `
                   <tr data-source-rank="${escapeHtml(row.rank)}">
                     <td class="num-cell">${row.stt}</td>
-                    <td><strong>${escapeHtml(row.doc)}</strong></td>
+                    <td><b>${escapeHtml(row.doc)}</b></td>
                     <td class="num-cell">${escapeHtml(row.scores)}</td>
                     <td class="num-cell">${row.total}/15</td>
                     <td class="num-cell"><span class="rank-chip rank-chip--${escapeHtml(row.rank)}">${escapeHtml(row.rank)}</span></td>
@@ -447,8 +525,8 @@
 
     if (project.challengesTable) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">Khó khăn gặp phải &amp; Giải pháp khắc phục</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">Khó khăn gặp phải &amp; Giải pháp khắc phục</h3>
           <div class="data-table-wrap">
             <table class="editorial-table">
               <thead><tr><th>Khó khăn trong quá trình cộng tác</th><th>Cách khắc phục thực tế</th></tr></thead>
@@ -465,8 +543,8 @@
 
     if (project.promptExperiments) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">So sánh trực tiếp 9 phiên bản Prompt (Cơ bản → Cải tiến → Nâng cao)</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">I. So sánh trực tiếp 9 phiên bản Prompt (Cơ bản → Nâng cao)</h3>
           <div class="prompt-lab" id="prompt-lab">
             <div class="prompt-lab-controls">
               <div class="prompt-task-pills" role="group" aria-label="Chọn tác vụ thực nghiệm">
@@ -494,8 +572,8 @@
 
     if (project.promptScores) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">Bảng điểm đối chứng toàn bộ 9 phiên bản (Thang 1–5)</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">II. Bảng điểm đối chứng 9 phiên bản (Thang 1–5)</h3>
           <div class="data-table-wrap">
             <table class="editorial-table">
               <thead>
@@ -515,7 +593,7 @@
                     (row) => `
                   <tr>
                     <td>${escapeHtml(row.task)}</td>
-                    <td><strong>${escapeHtml(row.version)}</strong></td>
+                    <td><b>${escapeHtml(row.version)}</b></td>
                     <td class="num-cell">${row.acc}</td>
                     <td class="num-cell">${row.comp}</td>
                     <td class="num-cell">${row.struct}</td>
@@ -534,8 +612,8 @@
 
     if (project.promptTips) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">8 Nguyên tắc viết Prompt hiệu quả</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">III. 8 nguyên tắc viết Prompt hiệu quả</h3>
           <ul class="case-list">
             ${project.promptTips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("")}
           </ul>
@@ -545,8 +623,8 @@
 
     if (project.beforeAfter) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">So sánh Trước &amp; Sau biên tập: Draft 1 ↔ Bản hoàn thiện Canva</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">I. So sánh Trước &amp; Sau: Draft 1 ↔ Bản hoàn thiện Canva</h3>
           <div class="ba-compare">
             <div class="ba-labels">
               <span>← ${escapeHtml(project.beforeAfter.beforeLabel)}</span>
@@ -568,8 +646,8 @@
 
     if (project.aiMatrix) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">Ma trận điều phối 3 công cụ AI tạo sinh (Con người trong vòng lặp)</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">II. Ma trận điều phối 3 công cụ AI tạo sinh</h3>
           <div class="data-table-wrap">
             <table class="editorial-table">
               <thead><tr><th>Công cụ AI</th><th>Vai trò phân công</th><th>Thế mạnh nổi bật</th><th>Kiểm soát &amp; Biên tập của sinh viên</th></tr></thead>
@@ -578,7 +656,7 @@
                   .map(
                     (row) => `
                   <tr>
-                    <td><strong>${escapeHtml(row.tool)}</strong></td>
+                    <td><b>${escapeHtml(row.tool)}</b></td>
                     <td>${escapeHtml(row.role)}</td>
                     <td>${escapeHtml(row.strength)}</td>
                     <td>${escapeHtml(row.control)}</td>
@@ -595,8 +673,8 @@
 
     if (project.ethicsAnalysis) {
       dataParts.push(`
-        <div>
-          <h3 class="case-block-title">Phân tích 3 vấn đề đạo đức học thuật khi dùng AI</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">Phân tích 3 vấn đề đạo đức học thuật khi dùng AI</h3>
           <div class="case-summary-grid">
             ${project.ethicsAnalysis
               .map(
@@ -613,11 +691,13 @@
       `);
     }
 
+    // TAB 3: EVIDENCE IMAGES
     const hasEvidence = project.evidenceImages && project.evidenceImages.length > 0;
     if (hasEvidence) {
       evidenceParts.push(`
-        <div>
-          <h3 class="case-block-title">Minh chứng thực tế trích xuất từ báo cáo Word (Nhấn vào ảnh để phóng to)</h3>
+        <div class="acad-card">
+          <h3 class="acad-sub-h">Hình ảnh minh chứng trích xuất từ báo cáo Word</h3>
+          <p class="hint-banner" style="margin-bottom:14px"><span aria-hidden="true">▸</span> Nhấp vào từng hình ảnh để phóng to toàn màn hình.</p>
           <div class="evidence-grid">
             ${project.evidenceImages
               .map(
@@ -635,17 +715,18 @@
     } else {
       evidenceParts.push(`
         <div class="case-info-box">
-          <p class="case-box-label">Tài liệu minh chứng dạng bảng học thuật</p>
-          <p>Bài tập này được trình bày hoàn toàn dưới dạng báo cáo văn bản khoa học và 3 bảng tổng hợp đánh giá 16 nguồn tài liệu (xem chi tiết tại thẻ <strong>Dữ liệu &amp; Tương tác</strong>).</p>
+          <p class="case-box-label">Minh chứng dưới dạng báo cáo văn bản &amp; bảng số liệu</p>
+          <p>Toàn bộ minh chứng của bài tập này là báo cáo văn bản học thuật kèm 3 bảng tổng hợp đánh giá 16 nguồn tài liệu (bạn có thể xem tại thẻ <b>Dữ liệu &amp; Tương tác</b> hoặc tải trực tiếp <b>file Word bản gốc</b> ngay phía trên).</p>
         </div>
       `);
     }
 
-    const evidenceCountLabel = hasEvidence ? `Minh chứng (${project.evidenceImages.length})` : "Minh chứng";
+    const evidenceCountLabel = hasEvidence ? `Minh chứng ảnh (${project.evidenceImages.length})` : "Minh chứng";
 
     return `
+      ${wordBannerHtml}
       <div class="case-tabs" role="tablist" aria-label="Chuyển mục trong báo cáo chi tiết">
-        <button type="button" class="case-tab-btn is-active" role="tab" aria-selected="true" data-case-tab="overview">Tổng quan &amp; Quy trình</button>
+        <button type="button" class="case-tab-btn is-active" role="tab" aria-selected="true" data-case-tab="overview">Nội dung &amp; Tài liệu tham khảo</button>
         <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-case-tab="data">Dữ liệu &amp; Tương tác</button>
         <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-case-tab="evidence">${escapeHtml(evidenceCountLabel)}</button>
       </div>
@@ -658,6 +739,7 @@
   function hydrateProjectModal(project) {
     const body = document.getElementById("modal-project-body");
 
+    // Case tabs
     const tabBtns = body.querySelectorAll("[data-case-tab]");
     const tabPanels = body.querySelectorAll("[data-case-panel]");
     tabBtns.forEach((btn) => {
@@ -674,6 +756,21 @@
       });
     });
 
+    // Inline collapsible reference accordions inside modal
+    body.querySelectorAll("[data-inline-acc]").forEach((acc) => {
+      const head = acc.querySelector(".acad-acc-head");
+      const content = acc.querySelector(".acad-acc-body");
+      const state = acc.querySelector(".acad-acc-state");
+      if (!head || !content) return;
+      head.addEventListener("click", () => {
+        const willOpen = content.hidden;
+        content.hidden = !willOpen;
+        head.setAttribute("aria-expanded", String(willOpen));
+        if (state) state.textContent = willOpen ? "Đang mở ▾" : "Mở rộng ▸";
+      });
+    });
+
+    // BT2 rank filter
     const rankBtns = body.querySelectorAll("[data-rank-filter]");
     const sourceRows = body.querySelectorAll("#bt2-sources-table tbody tr");
     rankBtns.forEach((btn) => {
@@ -686,6 +783,7 @@
       });
     });
 
+    // BT4 Prompt Lab
     if (project.promptExperiments) {
       let selectedTask = 0;
       let selectedVer = "advanced";
@@ -699,14 +797,14 @@
         outEl.innerHTML = `
           <div class="prompt-output-head">
             <div>
-              <strong>${escapeHtml(task.taskTitle)}</strong>
+              <b>${escapeHtml(task.taskTitle)}</b>
               <div style="font-size:0.78rem;color:var(--ink-muted)">${escapeHtml(task.target)}</div>
             </div>
             <span class="prompt-score-badge">${escapeHtml(ver.label)} · ${escapeHtml(ver.score)}</span>
           </div>
           <blockquote class="prompt-verbatim">${escapeHtml(ver.prompt)}</blockquote>
           <div class="prompt-critique-row">
-            <span><strong>Đánh giá thực nghiệm:</strong> ${escapeHtml(ver.critique)}</span>
+            <span><b>Đánh giá thực nghiệm:</b> ${escapeHtml(ver.critique)}</span>
             <button type="button" class="prompt-pill" id="copy-prompt-btn">Sao chép Prompt</button>
           </div>
         `;
@@ -738,6 +836,7 @@
       renderPromptLab();
     }
 
+    // BT5 Before/After Slider
     const baSlider = body.querySelector("#ba-slider");
     const baStage = body.querySelector("#ba-stage");
     if (baSlider && baStage) {
@@ -754,8 +853,10 @@
 
     document.getElementById("modal-project-eyebrow").textContent = `${project.number} · ${project.categoryLabel}`;
     document.getElementById("modal-project-title").textContent = project.title;
+    const waxSpan = document.querySelector("#modal-wax-seal span");
+    if (waxSpan) waxSpan.textContent = project.waxSeal || project.shortNum;
     document.getElementById("modal-project-body").innerHTML = buildProjectDetailBody(project);
-    document.getElementById("modal-source-file").textContent = `Tệp nguồn: ${project.sourceFile}`;
+    document.getElementById("modal-source-file").textContent = `Bản Word gốc: ${project.docFile.name}`;
 
     hydrateProjectModal(project);
     document.getElementById("modal-project-body").scrollTop = 0;
@@ -768,18 +869,36 @@
   function openOverviewModal(triggerEl) {
     const body = document.getElementById("overview-modal-body");
     body.innerHTML = `
+      <div class="word-attach-box">
+        <div class="word-attach-info">
+          <span class="word-icon-badge" aria-hidden="true">DOCX</span>
+          <div>
+            <h4>Hồ sơ tổng hợp toàn học phần (Bản Word gốc)</h4>
+            <p>${escapeHtml(data.masterDoc.fileName)} · ${escapeHtml(data.masterDoc.sizeLabel)}</p>
+          </div>
+        </div>
+        <div class="word-attach-actions">
+          <a class="pill-btn pill-btn--pink pill-btn--sm" href="${escapeHtml(data.masterDoc.path)}" download="${escapeHtml(data.masterDoc.fileName)}">
+            <span>Tải file Word (.docx)</span>
+          </a>
+          <a class="pill-btn pill-btn--outline pill-btn--sm" href="${escapeHtml(buildOfficeViewerUrl(data.masterDoc.path))}" target="_blank" rel="noopener noreferrer">
+            <span>Xem trực tuyến ↗</span>
+          </a>
+        </div>
+      </div>
       <div class="case-info-box case-info-box--pink">
         <p class="case-box-label">Mục đích xây dựng Portfolio</p>
         <p>${escapeHtml(data.student.purpose)}</p>
       </div>
-      <div>
-        <h3 class="case-block-title">Tổng quan 6 bài tập thực hành</h3>
+      <div class="acad-card">
+        <h3 class="acad-sub-h">Tổng quan 6 bài tập thực hành &amp; tệp Word đính kèm</h3>
         <div class="data-table-wrap">
           <table class="editorial-table">
             <thead>
               <tr>
                 <th>Bài tập</th>
-                <th>Trọng tâm năng lực &amp; Sản phẩm chính</th>
+                <th>Nội dung trọng tâm &amp; Sản phẩm chính</th>
+                <th>Tệp Word</th>
                 <th></th>
               </tr>
             </thead>
@@ -788,8 +907,9 @@
                 .map(
                   (p, i) => `
                 <tr>
-                  <td><strong>${escapeHtml(p.number)}</strong><br><small>${escapeHtml(p.categoryLabel)}</small></td>
-                  <td><strong>${escapeHtml(p.title)}</strong><br>${escapeHtml(p.summary)}</td>
+                  <td><b>${escapeHtml(p.shortNum)}</b><br><small>${escapeHtml(p.categoryLabel)}</small></td>
+                  <td><b>${escapeHtml(p.title)}</b><br>${escapeHtml(p.summary)}</td>
+                  <td><a class="doc-quick-link" href="${escapeHtml(p.docFile.path)}" download="${escapeHtml(p.docFile.name)}">${ICONS.docTiny}<span>.docx</span></a></td>
                   <td><button type="button" class="filter-pill table-action-btn" data-jump-project="${i}">Mở báo cáo</button></td>
                 </tr>
               `
@@ -821,13 +941,10 @@
     lightboxImg.src = "";
   }
 
-  // =========================================================================
-  // PER-SECTION INTERACTIVE HOVER MOTION ENGINE (Mouse-Responsive Everywhere!)
-  // =========================================================================
+  // Per-Section Hover Motion Engine (Spotlight, Hero Parallax, 3D Card Tilt, Magnetic Buttons)
   function initHoverMotionEngine() {
     if (!supportsHover || prefersReducedMotion) return;
 
-    // 1. Floating Stage Cards: ambient cursor-tracking spotlight aura per section
     document.querySelectorAll(".stage-card").forEach((card) => {
       card.addEventListener(
         "pointermove",
@@ -840,7 +957,6 @@
       );
     });
 
-    // 2. Hero Arched Portrait + Floating Circular Seal: smooth spatial parallax on hover
     const heroCard = document.querySelector(".hero-card");
     const parallaxBack = document.querySelector(".js-parallax-back");
     const parallaxFront = document.querySelector(".js-parallax-front");
@@ -862,7 +978,6 @@
       });
     }
 
-    // 3. 6 Exercise Cards: interactive 3D perspective tilt + thumbnail sheen spotlight
     projectsGrid.addEventListener(
       "pointermove",
       (e) => {
@@ -871,11 +986,8 @@
         const rect = card.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
-        const rx = (0.5 - py) * 7.5;
-        const ry = (px - 0.5) * 7.5;
-        card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-
+        card.style.setProperty("--rx", `${((0.5 - py) * 7.5).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${((px - 0.5) * 7.5).toFixed(2)}deg`);
         const thumb = card.querySelector(".project-thumb");
         if (thumb) {
           const tRect = thumb.getBoundingClientRect();
@@ -897,7 +1009,6 @@
       { passive: true }
     );
 
-    // 4. Magnetic Pill Buttons: gentle physical pull toward cursor on hover
     document.querySelectorAll(".js-magnetic").forEach((btn) => {
       btn.addEventListener(
         "pointermove",
@@ -909,9 +1020,7 @@
         },
         { passive: true }
       );
-      btn.addEventListener("pointerleave", () => {
-        btn.style.transform = "";
-      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
     });
   }
 
@@ -926,31 +1035,25 @@
       bar.style.transform = `scaleX(${ratio})`;
       ticking = false;
     }
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateBar);
-        }
-      },
-      { passive: true }
-    );
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
     updateBar();
   }
 
-  // Smooth Count-Up Animation for Hero Stats
+  // Hero Counter Count-Up
   function animateHeroCounters() {
     const counters = document.querySelectorAll("[data-count-target]");
     if (!counters.length || prefersReducedMotion) return;
-
     counters.forEach((el, idx) => {
       const target = Number(el.dataset.countTarget) || 0;
       const pad = Number(el.dataset.pad) || 2;
       const duration = 680;
       const startDelay = 680 + idx * 90;
       el.textContent = String(0).padStart(pad, "0");
-
       window.setTimeout(() => {
         const startTime = performance.now();
         function tick(now) {
@@ -1057,8 +1160,8 @@
     observeStaggerElements(document);
   }
 
-  // Bind All Events
   function bindEvents() {
+    // Project category filter
     document.querySelectorAll(".filter-pill[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-pill[data-filter]").forEach((b) => {
@@ -1071,9 +1174,54 @@
       });
     });
 
+    // Global references filter & accordion toggle
+    document.querySelectorAll(".filter-pill[data-ref-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill[data-ref-filter]").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        renderReferencesList(btn.dataset.refFilter);
+        const body = document.getElementById("global-refs-body");
+        const state = document.getElementById("global-refs-state");
+        const toggle = document.getElementById("toggle-global-refs");
+        if (body && body.hidden) {
+          body.hidden = false;
+          if (state) state.textContent = "Đang mở ▾";
+          if (toggle) toggle.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    const toggleGlobalRefs = document.getElementById("toggle-global-refs");
+    if (toggleGlobalRefs) {
+      toggleGlobalRefs.addEventListener("click", () => {
+        const body = document.getElementById("global-refs-body");
+        const state = document.getElementById("global-refs-state");
+        const willOpen = body.hidden;
+        body.hidden = !willOpen;
+        toggleGlobalRefs.setAttribute("aria-expanded", String(willOpen));
+        if (state) state.textContent = willOpen ? "Đang mở ▾" : "Mở rộng ▸";
+      });
+    }
+
+    // Open project modal on card click or Enter/Space (ignore clicks on direct .docx download link)
     projectsGrid.addEventListener("click", (e) => {
+      if (e.target.closest("[data-stop-card]")) return;
       const card = e.target.closest(".project-card");
       if (!card) return;
+      const idx = data.projects.findIndex((p) => p.id === card.dataset.projectId);
+      if (idx !== -1) openProjectByIndex(idx, card);
+    });
+
+    projectsGrid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("[data-stop-card]")) return;
+      const card = e.target.closest(".project-card");
+      if (!card) return;
+      e.preventDefault();
       const idx = data.projects.findIndex((p) => p.id === card.dataset.projectId);
       if (idx !== -1) openProjectByIndex(idx, card);
     });
@@ -1096,10 +1244,6 @@
       openProjectByIndex(idx, btn);
     });
 
-    document.getElementById("open-principles-hero").addEventListener("click", () => {
-      document.getElementById("nguyen-tac-ai").scrollIntoView({ behavior: "smooth" });
-    });
-
     document.getElementById("view-ethics-infographic").addEventListener("click", () => {
       openLightbox(
         "assets/evidence/bt6_ai_ethics_infographic.png",
@@ -1110,9 +1254,7 @@
     document.getElementById("print-portfolio-btn").addEventListener("click", () => window.print());
 
     const replayBtn = document.getElementById("replay-intro-btn");
-    if (replayBtn) {
-      replayBtn.addEventListener("click", () => playIntroSequence(true));
-    }
+    if (replayBtn) replayBtn.addEventListener("click", () => playIntroSequence(true));
 
     const copyProfileBtn = document.getElementById("copy-profile-btn");
     if (copyProfileBtn) {
@@ -1172,7 +1314,7 @@
       link.addEventListener("click", closeMobileNav);
     });
 
-    // Inline Bloomy Contact Form
+    // Inline Contact Form
     const contactForm = document.getElementById("contact-form");
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1216,13 +1358,11 @@
         submitBtn.disabled = false;
         btnText.textContent = "Đã gửi lời nhắn ✓";
         contactForm.reset();
-        window.setTimeout(() => {
-          btnText.textContent = "Gửi lời nhắn trao đổi";
-        }, 2500);
+        window.setTimeout(() => { btnText.textContent = "Gửi lời nhắn trao đổi"; }, 2500);
       }, 260);
     });
 
-    // Custom Portrait Upload & Reset
+    // Portrait Upload & Reset
     const uploadInput = document.getElementById("portrait-upload-input");
     const resetBtn = document.getElementById("portrait-reset-btn");
     const portraitImgs = document.querySelectorAll(".js-portrait-img");
@@ -1260,7 +1400,7 @@
       });
     }
 
-    // Active section nav highlighting
+    // Active section scroll spy
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = document.querySelectorAll(".nav-link");
     if ("IntersectionObserver" in window) {
@@ -1286,6 +1426,7 @@
   renderTools();
   renderReflections();
   renderPrinciples();
+  renderReferencesList("all");
   bindEvents();
   initHoverMotionEngine();
   initReadingProgress();
