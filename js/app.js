@@ -79,7 +79,7 @@
           <p class="thumb-headline">Hệ thống lưu trữ dữ liệu khoa học</p>
           <div class="thumb-mini-viz">
             <div class="mini-tree-row"><span>DU_LIEU_CA_NHAN/</span><span>Gốc</span></div>
-            <div class="mini-tree-row"><span>01_Hoc_tap · 02_Media</span><span>Drive</span></div>
+            <div class="mini-tree-row"><span>01_Hoc_tap, 02_Media</span><span>Drive</span></div>
             <div class="mini-tree-row"><span>ThucHanh_HoaiThuong</span><span>30 ảnh</span></div>
           </div>
         </div>
@@ -134,9 +134,9 @@
           <p class="thumb-headline">Kỹ thuật Prompt Engineering học thuật</p>
           <div class="thumb-mini-viz">
             <div class="mini-prompt-stack">
-              <div class="mini-prompt-tier"><span>01 · Cơ bản</span><strong>3 tác vụ</strong></div>
-              <div class="mini-prompt-tier"><span>02 · Cải tiến</span><strong>4 mục</strong></div>
-              <div class="mini-prompt-tier"><span>03 · Nâng cao (CoT)</span><strong>20/20đ</strong></div>
+              <div class="mini-prompt-tier"><span>01. Cơ bản</span><strong>3 tác vụ</strong></div>
+              <div class="mini-prompt-tier"><span>02. Cải tiến</span><strong>4 mục</strong></div>
+              <div class="mini-prompt-tier"><span>03. Nâng cao (CoT)</span><strong>20/20đ</strong></div>
             </div>
           </div>
         </div>
@@ -154,7 +154,7 @@
             <img src="${escapeHtml(project.previewImage)}" alt="Infographic STEM ứng dụng ChatGPT, Gemini và Grok 2 thiết kế trên Canva" loading="lazy">
           </div>
           <div class="thumb-caption-strip">
-            <span>ChatGPT · Gemini · Grok 2</span>
+            <span>ChatGPT, Gemini, Grok 2</span>
             <span>STEM</span>
           </div>
         </div>
@@ -322,7 +322,7 @@
           <span class="word-icon-badge" aria-hidden="true">WORD</span>
           <div>
             <h4>Word: ${escapeHtml(project.docFile.title)}</h4>
-            <p>${escapeHtml(project.docFile.name)} · ${escapeHtml(project.docFile.size)}</p>
+            <p>${escapeHtml(project.docFile.name)} (${escapeHtml(project.docFile.size)})</p>
           </div>
         </div>
         <div class="word-attach-actions">
@@ -439,9 +439,9 @@
           <h3 class="acad-sub-h">Bảng xếp hạng độ tin cậy 16 nguồn học thuật (Thang 15 điểm)</h3>
           <div class="rank-filter-bar" role="group" aria-label="Lọc nguồn theo xếp hạng độ tin cậy">
             <button type="button" class="prompt-pill is-active" data-rank-filter="ALL">Tất cả (16)</button>
-            <button type="button" class="prompt-pill" data-rank-filter="A">Hạng A · Rất tin cậy (7)</button>
-            <button type="button" class="prompt-pill" data-rank-filter="B">Hạng B · Tin cậy (8)</button>
-            <button type="button" class="prompt-pill" data-rank-filter="D">Hạng D · Đối chiếu (1)</button>
+            <button type="button" class="prompt-pill" data-rank-filter="A">Hạng A: Rất tin cậy (7)</button>
+            <button type="button" class="prompt-pill" data-rank-filter="B">Hạng B: Tin cậy (8)</button>
+            <button type="button" class="prompt-pill" data-rank-filter="D">Hạng D: Đối chiếu (1)</button>
           </div>
           <div class="data-table-wrap">
             <table class="editorial-table" id="bt2-sources-table">
@@ -449,7 +449,7 @@
                 <tr>
                   <th>STT</th>
                   <th>Tài liệu &amp; Nguồn</th>
-                  <th>TG·XB·PP·TD·CN</th>
+                  <th>TG-XB-PP-TD-CN</th>
                   <th>Tổng</th>
                   <th>Hạng</th>
                   <th>Nhận định chính</th>
@@ -736,7 +736,7 @@
               <b>${escapeHtml(task.taskTitle)}</b>
               <div style="font-size:0.78rem;color:var(--ink-muted)">${escapeHtml(task.target)}</div>
             </div>
-            <span class="prompt-score-badge">${escapeHtml(ver.label)} · ${escapeHtml(ver.score)}</span>
+            <span class="prompt-score-badge">${escapeHtml(ver.label)}: ${escapeHtml(ver.score)}</span>
           </div>
           <blockquote class="prompt-verbatim">${escapeHtml(ver.prompt)}</blockquote>
           <div class="prompt-critique-row">
@@ -786,7 +786,7 @@
     const project = data.projects[currentProjectIndex];
     const modal = document.getElementById("project-modal");
 
-    document.getElementById("modal-project-eyebrow").textContent = `${project.number} · ${project.categoryLabel}`;
+    document.getElementById("modal-project-eyebrow").textContent = `${project.number} | ${project.categoryLabel}`;
     document.getElementById("modal-project-title").textContent = project.title;
     const waxSpan = document.querySelector("#modal-wax-seal span");
     if (waxSpan) waxSpan.textContent = project.waxSeal || project.shortNum;
@@ -1199,13 +1199,9 @@
     document.getElementById("view-ethics-infographic").addEventListener("click", () => {
       openLightbox(
         "assets/evidence/bt6_ai_ethics_infographic.png",
-        "Infographic: Bộ 7 nguyên tắc sử dụng AI có trách nhiệm trong học thuật — Chu Thị Hoài Thương"
+        "Infographic: Bộ 7 nguyên tắc sử dụng AI có trách nhiệm trong học thuật (Chu Thị Hoài Thương)"
       );
     });
-
-    document.getElementById("print-portfolio-btn").addEventListener("click", () => window.print());
-    const railPrintBtn = document.getElementById("rail-print-btn");
-    if (railPrintBtn) railPrintBtn.addEventListener("click", () => window.print());
 
     const replayBtn = document.getElementById("replay-intro-btn");
     if (replayBtn) replayBtn.addEventListener("click", () => playIntroSequence(true));
@@ -1213,11 +1209,11 @@
     const copyProfileBtn = document.getElementById("copy-profile-btn");
     if (copyProfileBtn) {
       copyProfileBtn.addEventListener("click", () => {
-        const info = `${data.student.fullName} — MSV: ${data.student.studentId} — Ngành ${data.student.major}, ${data.student.university} — Học phần: ${data.student.course} (${data.student.classCode})`;
+        const info = `${data.student.fullName} | MSV: ${data.student.studentId} | Ngành ${data.student.major}, ${data.student.university} | Học phần: ${data.student.course} (${data.student.classCode})`;
         copyTextToClipboard(info).then(() => {
           const span = copyProfileBtn.querySelector("span") || copyProfileBtn;
           span.textContent = "Đã sao chép ✓";
-          window.setTimeout(() => { span.textContent = "Sao chép thông tin SV"; }, 2200);
+          window.setTimeout(() => { span.textContent = "Sao chép thông tin sinh viên"; }, 2200);
         });
       });
     }
@@ -1309,11 +1305,11 @@
       btnText.textContent = "Đang ghi nhận...";
 
       window.setTimeout(() => {
-        statusEl.textContent = `Cảm ơn ${nameInput.value.trim()}! Lời nhắn về "${topicInput.value}" đã được ghi nhận trên trình duyệt.`;
+        statusEl.textContent = `Đã ghi nhận ý kiến trao đổi của ${nameInput.value.trim()} về mục "${topicInput.value}".`;
         submitBtn.disabled = false;
-        btnText.textContent = "Đã gửi lời nhắn ✓";
+        btnText.textContent = "Đã ghi nhận ✓";
         contactForm.reset();
-        window.setTimeout(() => { btnText.textContent = "Gửi lời nhắn trao đổi"; }, 2500);
+        window.setTimeout(() => { btnText.textContent = "Gửi nội dung trao đổi"; }, 2500);
       }, 260);
     });
 
