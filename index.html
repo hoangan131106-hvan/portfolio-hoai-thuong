@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Học tập — Chu Thị Hoài Thương | Công nghệ số &amp; Ứng dụng AI</title>
+  <meta name="description" content="Portfolio học tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo của sinh viên Chu Thị Hoài Thương (MSV: 25010163), ngành Sư phạm Khoa học tự nhiên, Trường Đại học Giáo dục – ĐHQGHN.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..600&family=Playwrite+VN:wght@200;300;400&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Soft Atmospheric Pastel Backdrop (Light Olive, Dusty Pink, Pale Pink, Ivory) -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <span class="sky-orb sky-orb--pink"></span>
+    <span class="sky-orb sky-orb--olive"></span>
+    <span class="sky-orb sky-orb--ivory"></span>
+  </div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Cinematic Opening Curtain (Auto-dismisses smoothly; click or Esc to skip) -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="intro-curtain-inner">
+      <div class="intro-emblem">
+        <svg class="intro-ring-svg" viewBox="0 0 120 120" width="112" height="112">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#E8C0C5" stroke-width="1" opacity="0.5"/>
+          <circle class="intro-ring-draw" cx="60" cy="60" r="54" fill="none" stroke="#7E9262" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="intro-monogram">HT</span>
+      </div>
+      <p class="intro-script-line">Chu Thị Hoài Thương</p>
+      <p class="intro-meta-line">Portfolio Học tập · Công nghệ số &amp; AI</p>
+      <span class="intro-progress-track"><span class="intro-progress-bar"></span></span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+
+  <!-- Frosted Glass Outer Showcase Frame (Mirroring Reference Template Architecture) -->
+  <div class="page-viewport" id="top">
+    <div class="glass-shell">
+      <main id="main-content" class="card-stack">
+
+        <!-- CARD 1: HERO CARD WITH INTEGRATED TOP NAVIGATION (Exact Bloomy Card 1 Layout) -->
+        <section class="stage-card hero-card" id="gioi-thieu" aria-labelledby="hero-heading">
+          <div class="card-spotlight" aria-hidden="true"></div>
+
+          <!-- Integrated Top Header Bar Inside Card 1 -->
+          <header class="card-topbar">
+            <a class="brand-mark" href="#top" aria-label="Trang chủ Portfolio Chu Thị Hoài Thương">
+              <span class="brand-sparkle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z"/>
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name">Hoài Thương</span>
+                <span class="brand-sub">Sư phạm KHTN · MSV 25010163</span>
+              </span>
+            </a>
+
+            <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Mở menu điều hướng">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+              </svg>
+            </button>
+
+            <nav class="primary-nav" id="primary-nav" aria-label="Điều hướng chính">
+              <ul class="nav-list">
+                <li><a href="#gioi-thieu" class="nav-link is-active">Giới thiệu</a></li>
+                <li><a href="#bai-tap" class="nav-link">Bài tập (6)</a></li>
+                <li><a href="#nang-luc" class="nav-link">Năng lực</a></li>
+                <li><a href="#ket-noi" class="nav-link">Trao đổi</a></li>
+                <li><a href="#duc-ket" class="nav-link">Đúc kết</a></li>
+              </ul>
+              <button type="button" class="pill-btn pill-btn--olive pill-btn--sm js-magnetic" id="open-overview-nav">
+                <span>Tổng quan 6 bài</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </nav>
+          </header>
+
+          <!-- Hero Split Body -->
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow hero-anim hero-anim--1">
+                <span class="eyebrow-dot" aria-hidden="true">✦</span>
+                Học phần Nhập môn Công nghệ số &amp; Ứng dụng AI · UEd – ĐHQGHN
+              </p>
+
+              <h1 class="hero-title" id="hero-heading">
+                <span class="title-mask"><span class="hero-title-line hero-mask-line hero-mask-line--1">Kiến tạo tri thức</span></span>
+                <span class="title-mask"><span class="hero-title-accent hero-mask-line hero-mask-line--2">cùng Công nghệ số</span></span>
+              </h1>
+
+              <p class="hero-script hero-anim hero-anim--2">Chu Thị Hoài Thương · Lớp VNU1001 1</p>
+
+              <p class="hero-intro hero-anim hero-anim--3">
+                Xin chào! Mình là sinh viên ngành <strong>Sư phạm Khoa học tự nhiên</strong>, Trường Đại học Giáo dục – ĐHQGHN.
+                Portfolio lưu giữ hành trình thực hành 6 sản phẩm học thuật — kết nối tư duy khoa học, sáng tạo từ sở thích đời thường (handmade, âm nhạc, chạy bộ) và tinh thần sử dụng AI có trách nhiệm.
+              </p>
+
+              <div class="hero-actions hero-anim hero-anim--4">
+                <a href="#bai-tap" class="pill-btn pill-btn--olive js-magnetic">
+                  <span>Khám phá 6 bài tập</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+                <button type="button" class="pill-btn pill-btn--outline js-magnetic" id="open-principles-hero">
+                  <span>7 Nguyên tắc AI</span>
+                </button>
+              </div>
+
+              <!-- 3-Column Bottom Highlights (Exact Bloomy Hero Bottom Strip) -->
+              <dl class="hero-stats hero-anim hero-anim--5" aria-label="Chỉ số nổi bật của Portfolio">
+                <div class="hero-stat-item">
+                  <dd data-count-target="6" data-pad="2">06</dd>
+                  <dt>Bài tập thực hành hoàn chỉnh</dt>
+                </div>
+                <div class="hero-stat-item">
+                  <dd data-count-target="16" data-pad="2">16</dd>
+                  <dt>Nguồn học thuật thẩm định</dt>
+                </div>
+                <div class="hero-stat-item">
+                  <dd data-count-target="7" data-pad="2">07</dd>
+                  <dt>Nguyên tắc liêm chính AI</dt>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Right Arched Portrait Visual with Interactive Parallax & Floating Circular Seal -->
+            <div class="hero-visual">
+              <div class="arch-stage js-parallax-stage">
+                <div class="arch-frame arch-frame--hero js-parallax-back">
+                  <img
+                    src="assets/editorial/hero-portrait.svg"
+                    alt="Minh họa chân dung biên tập của sinh viên Chu Thị Hoài Thương trong khung vòm tông hồng bụi và xanh ô liu nhạt"
+                    class="arch-photo js-portrait-img"
+                    width="480"
+                    height="600"
+                    fetchpriority="high"
+                  >
+                  <div class="portrait-controls">
+                    <label class="portrait-upload-chip" for="portrait-upload-input" title="Chọn ảnh chân dung cá nhân của bạn">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                      </svg>
+                      <span>Thay ảnh của bạn</span>
+                      <input type="file" id="portrait-upload-input" accept="image/*" class="sr-only">
+                    </label>
+                    <button type="button" class="portrait-reset-chip" id="portrait-reset-btn" hidden>Ảnh gốc</button>
+                  </div>
+                </div>
+
+                <!-- Floating White Circular Stamp Badge (Exact Bloomy Detail) -->
+                <div class="monogram-seal js-parallax-front" aria-label="Dấu ấn cá nhân HT - Chu Thị Hoài Thương">
+                  <svg class="seal-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                      <path id="sealCirclePath" d="M 60, 60 m -43, 0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0" />
+                    </defs>
+                    <circle cx="60" cy="60" r="55" fill="none" stroke="#E8C0C5" stroke-width="1" stroke-dasharray="2 2"/>
+                    <text class="seal-ring-text">
+                      <textPath href="#sealCirclePath" startOffset="0%">CHU THỊ HOÀI THƯƠNG • SƯ PHẠM KHTN • UED •</textPath>
+                    </text>
+                  </svg>
+                  <span class="seal-center-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                      <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 2: 6 EXERCISES SHOWCASE GALLERY (Exact Bloomy Card 2 Rounded Vertical Cards + Circular Arrow CTA) -->
+        <section class="stage-card showcase-card" id="bai-tap" aria-labelledby="work-heading" data-reveal>
+          <div class="card-spotlight" aria-hidden="true"></div>
+
+          <div class="card-section-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true">✦</span> Sản phẩm học tập nổi bật</p>
+              <h2 class="section-heading" id="work-heading">Khám phá 6 bài tập thực hành</h2>
+            </div>
+
+            <div class="showcase-controls">
+              <div class="filter-group" role="tablist" aria-label="Lọc bài tập theo nhóm kỹ năng">
+                <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">Tất cả (6)</button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="data">Dữ liệu &amp; Học thuật</button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="collab">Cộng tác &amp; Prompt</button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="ai">AI &amp; Đạo đức</button>
+              </div>
+              <button type="button" class="pill-btn pill-btn--outline pill-btn--sm js-magnetic" id="open-overview-btn">
+                <span>Xem bảng tổng quan</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="work-grid" id="projects-grid" aria-live="polite">
+            <!-- Rendered dynamically as Bloomy-style vertical rounded cards with 3D hover tilt & round arrow button -->
+          </div>
+        </section>
+
+        <!-- CARD 3: CAPABILITIES, TOOLS & EDITORIAL DESK SPLIT (Exact Bloomy Card 3 Layout) -->
+        <section class="stage-card feature-split-card" id="nang-luc" aria-labelledby="goals-heading" data-reveal>
+          <div class="card-spotlight" aria-hidden="true"></div>
+
+          <div class="feature-split-grid">
+            <div class="feature-split-copy">
+              <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true">✦</span> Mục tiêu &amp; Năng lực số</p>
+              <h2 class="section-heading" id="goals-heading">Khoa học, chủ động &amp; sáng tạo</h2>
+              <p class="section-desc">
+                Kết hợp nền tảng sư phạm Khoa học tự nhiên với hệ sinh thái công cụ số và AI tạo sinh: quản trị dữ liệu chuẩn hóa, thẩm định học thuật nghiêm túc, điều phối nhóm và thiết kế học liệu trực quan.
+              </p>
+
+              <!-- 3 Feature Mini-Cards (Exact Bloomy 3-Tile Highlight Row) -->
+              <div class="mini-feature-row">
+                <div class="mini-feature-tile">
+                  <span class="mini-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                  </span>
+                  <strong>05 Mục tiêu</strong>
+                  <span>Năng lực số cốt lõi</span>
+                </div>
+                <div class="mini-feature-tile">
+                  <span class="mini-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/>
+                    </svg>
+                  </span>
+                  <strong>08 Công cụ</strong>
+                  <span>AI &amp; Cộng tác số</span>
+                </div>
+                <div class="mini-feature-tile">
+                  <span class="mini-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      <polyline points="9 12 11 14 15 10"/>
+                    </svg>
+                  </span>
+                  <strong>20/20 điểm</strong>
+                  <span>Prompt nâng cao T2</span>
+                </div>
+              </div>
+
+              <!-- Interactive Learning Goals List -->
+              <ul class="goals-list" id="goals-list">
+                <!-- Populated from PORTFOLIO_DATA.learningGoals -->
+              </ul>
+            </div>
+
+            <!-- Right Column: Rounded Desk Visual + Interactive Tools Cloud -->
+            <div class="feature-split-visual">
+              <figure class="desk-showcase-frame">
+                <img
+                  src="assets/editorial/tools-desk.jpg"
+                  alt="Góc học tập sáng tạo với máy tính xách tay hiển thị thông điệp Sáng tạo cùng AI, bình hoa khô xanh ô liu và tách trà hồng phấn"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                >
+                <figcaption class="desk-float-badge">Sáng tạo học liệu KHTN cùng AI</figcaption>
+              </figure>
+
+              <div class="tools-panel">
+                <p class="tools-panel-label">Hệ sinh thái công cụ thực hành</p>
+                <ul class="tools-pill-grid" id="tools-grid">
+                  <!-- Populated from PORTFOLIO_DATA.tools -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 4: QUICK ACADEMIC CONTACT & 7 AI PRINCIPLES INTERACTIVE CARD (Exact Bloomy Card 4 Form Architecture) -->
+        <section class="stage-card contact-form-card" id="ket-noi" aria-labelledby="contact-heading" data-reveal>
+          <div class="card-spotlight" aria-hidden="true"></div>
+
+          <div class="card-section-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true">✦</span> Kết nối &amp; Góp ý nhanh</p>
+              <h2 class="section-heading" id="contact-heading">Trao đổi học thuật trong 1 phút</h2>
+              <p class="section-desc section-desc--sm">
+                Giảng viên hướng dẫn: <strong>TS. Kim Mạnh Tuấn</strong> · Sinh viên: <strong>Chu Thị Hoài Thương</strong> (MSV: 25010163 · Lớp <span class="nowrap">VNU1001&nbsp;1</span>).
+              </p>
+            </div>
+            <div class="quick-utility-btns">
+              <button type="button" class="pill-btn pill-btn--outline pill-btn--sm js-magnetic" id="copy-profile-btn">
+                <span>Sao chép thông tin SV</span>
+              </button>
+              <button type="button" class="pill-btn pill-btn--outline pill-btn--sm js-magnetic" id="print-portfolio-btn">
+                <span>In / Xuất PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="inline-contact-form" id="contact-form" novalidate>
+            <div class="form-grid-3">
+              <div class="form-field">
+                <label for="sender-name">Họ và tên của bạn</label>
+                <input type="text" id="sender-name" name="name" required autocomplete="name" placeholder="Nguyễn Minh Anh">
+                <p class="field-error" id="err-name" role="alert"></p>
+              </div>
+              <div class="form-field">
+                <label for="sender-email">Email hoặc Đơn vị</label>
+                <input type="text" id="sender-email" name="contact" required autocomplete="email" placeholder="email@vnu.edu.vn · Lớp VNU1001">
+                <p class="field-error" id="err-contact" role="alert"></p>
+              </div>
+              <div class="form-field">
+                <label for="sender-topic">Bài tập / Chủ đề quan tâm</label>
+                <select id="sender-topic" name="topic">
+                  <option value="Tổng quan Portfolio">Tổng quan Portfolio học phần</option>
+                  <option value="Bài tập 01">Bài tập 01 · Tổ chức dữ liệu cá nhân</option>
+                  <option value="Bài tập 02">Bài tập 02 · Thẩm định 16 nguồn học thuật</option>
+                  <option value="Bài tập 03">Bài tập 03 · Dự án cộng tác Nhóm 15</option>
+                  <option value="Bài tập 04">Bài tập 04 · Kỹ thuật viết Prompt</option>
+                  <option value="Bài tập 05">Bài tập 05 · Infographic STEM đa AI</option>
+                  <option value="Bài tập 06">Bài tập 06 · Sử dụng AI có trách nhiệm</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="sender-message">Lời nhắn hoặc nhận xét đóng góp</label>
+              <input type="text" id="sender-message" name="message" required placeholder="Nhập lời nhắn trao đổi về học liệu Khoa học tự nhiên hoặc nhận xét cho Portfolio...">
+              <p class="field-error" id="err-message" role="alert"></p>
+            </div>
+
+            <div class="form-status" id="contact-status" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="pill-btn pill-btn--olive pill-btn--wide js-magnetic" id="contact-submit-btn">
+              <span>Gửi lời nhắn trao đổi</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- CARD 5: REFLECTIONS & 7 AI PRINCIPLES (Exact Bloomy Card 5 3-Card Row + Principles Showcase) -->
+        <section class="stage-card reflections-card" id="duc-ket" aria-labelledby="reflections-heading" data-reveal>
+          <div class="card-spotlight" aria-hidden="true"></div>
+
+          <div class="card-section-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true">✦</span> Lời kết &amp; Phản tư học tập</p>
+              <h2 class="section-heading" id="reflections-heading">Điều mình rút ra sau 6 bài tập</h2>
+            </div>
+            <button type="button" class="pill-btn pill-btn--outline pill-btn--sm js-magnetic" id="view-ethics-infographic">
+              <span>Xem Infographic 7 nguyên tắc</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="reflections-grid" id="reflections-grid">
+            <!-- Rendered as 3 Bloomy-style elevated pastel cards with hover lift -->
+          </div>
+
+          <!-- 7 Personal Principles of Responsible AI (from Bài tập 06) -->
+          <div class="principles-block" id="nguyen-tac-ai">
+            <div class="principles-block-head">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true">✦</span> Cam kết liêm chính học thuật · ĐHQGHN</p>
+                <h3 class="principles-title">Bộ 7 Nguyên tắc Cá nhân Sử dụng AI Có trách nhiệm</h3>
+              </div>
+              <p class="principles-script">Học tập vững vàng, sáng tạo và có trách nhiệm ♡</p>
+            </div>
+            <ol class="principles-grid" id="principles-grid">
+              <!-- Populated dynamically with per-item hover animation -->
+            </ol>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Floating Bottom Palette & Colophon Pill (Mirroring Bloomy's Signature Bottom Swatch Pill) -->
+      <footer class="bottom-pill-bar">
+        <div class="palette-dots" aria-label="Bảng màu chủ đạo: Light Olive, Dusty Pink, Pale Pink, Ivory">
+          <span class="palette-dot" style="--dot:#B5C49A" title="Light Olive #B5C49A"></span>
+          <span class="palette-dot" style="--dot:#E8C0C5" title="Dusty Pink #E8C0C5"></span>
+          <span class="palette-dot" style="--dot:#F4E2E4" title="Pale Pink #F4E2E4"></span>
+          <span class="palette-dot" style="--dot:#F6F7EC" title="Ivory #F6F7EC"></span>
+        </div>
+
+        <p class="bottom-credit">
+          <strong>Chu Thị Hoài Thương</strong> (MSV: 25010163) · Sư phạm KHTN · Trường ĐH Giáo dục – ĐHQGHN
+        </p>
+
+        <div class="bottom-actions">
+          <button type="button" class="replay-intro-link" id="replay-intro-btn">Xem lại hiệu ứng mở đầu ↻</button>
+          <a href="#top" class="back-top-link">Lên đầu trang ↑</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- CASE STUDY MODAL (Full Word Document Content + Interactive Tabs + Tables + Evidence Lightbox) -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+    <div class="modal-shell modal-shell--large">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow" id="modal-project-eyebrow"></p>
+          <h2 class="modal-title" id="modal-project-title"></h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Đóng chi tiết bài tập">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body" id="modal-project-body">
+        <!-- Populated dynamically -->
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="pill-btn pill-btn--outline pill-btn--sm" id="modal-prev-btn">← Bài trước</button>
+        <span class="modal-source-tag" id="modal-source-file"></span>
+        <button type="button" class="pill-btn pill-btn--olive pill-btn--sm" id="modal-next-btn">Bài tiếp theo →</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO OVERVIEW MODAL -->
+  <div class="modal-backdrop" id="overview-modal" role="dialog" aria-modal="true" aria-labelledby="overview-modal-title" hidden>
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">Hồ sơ tổng quan học phần · VNU1001 1</p>
+          <h2 class="modal-title" id="overview-modal-title">Mục đích &amp; Tổng quan 6 Bài tập</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Đóng bảng tổng quan">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="modal-body" id="overview-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- EVIDENCE LIGHTBOX MODAL -->
+  <div class="lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Phóng to hình ảnh minh chứng" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng ảnh phóng to">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
